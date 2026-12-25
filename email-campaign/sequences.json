@@ -1,0 +1,67 @@
+{
+  "audit-series": {
+    "name": "Free Texas SEO Audit Series",
+    "list_id": "tsbr-audit-leads",
+    "discount": null,
+    "emails": [
+      {
+        "day": 0,
+        "template": "audit-welcome",
+        "subject": "Your Free Texas SEO Audit Request — TSBR"
+      },
+      {
+        "day": 1,
+        "template": "audit-prep",
+        "subject": "What We Review in Your 15-Point GMB & Map Pack Audit"
+      },
+      {
+        "day": 3,
+        "template": "audit-tips",
+        "subject": "3 Quick Wins While You Wait for Your Audit Report"
+      },
+      {
+        "day": 7,
+        "template": "audit-case-study",
+        "subject": "How a Texas B2B Company Went from Page 9 to 17 Map Pack Positions"
+      },
+      {
+        "day": 14,
+        "template": "audit-followup",
+        "subject": "Ready to Discuss Your Audit Results?"
+      }
+    ]
+  },
+  "newsletter": {
+    "name": "TSBR Insider List",
+    "list_id": "tsbr-newsletter",
+    "discount": "TSBR15",
+    "discount_label": "15% off your first SEO engagement",
+    "emails": [
+      {
+        "day": 0,
+        "template": "newsletter-welcome",
+        "subject": "Welcome to TSBR Insider — Here's Your 15% Discount"
+      },
+      {
+        "day": 2,
+        "template": "newsletter-gmb-tips",
+        "subject": "This Week's Top Texas GMB Optimization Tips"
+      },
+      {
+        "day": 7,
+        "template": "newsletter-new-blog",
+        "subject": "New on the TSBR Blog: Local SEO Intelligence for Texas B2B"
+      },
+      {
+        "day": 14,
+        "template": "newsletter-upcoming",
+        "subject": "Upcoming TSBR Services & Early Access Offers"
+      },
+      {
+        "day": 30,
+        "template": "newsletter-offer",
+        "subject": "Exclusive Member Offer — Free Map Pack Competitor Scan"
+      }
+    ]
+  }
+}

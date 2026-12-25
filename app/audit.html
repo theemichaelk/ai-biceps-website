@@ -1,0 +1,138 @@
+﻿<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>15-Point Audit Wizard | TSBR Growth OS</title>
+  <meta name="description" content="Run a 15-point Texas B2B Local SEO, Google Business Profile, and AI Overview readiness audit in TSBR Growth OS.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#040406">
+  <link rel="shortcut icon" href="../favicon.ico?v=20261209v31">
+  <link rel="icon" href="../favicon.ico?v=20261209v31" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32x32.png?v=20261209v31">
+  <link rel="icon" type="image/png" sizes="16x16" href="../assets/icons/favicon-16x16.png?v=20261209v31">
+  <link rel="icon" type="image/png" sizes="96x96" href="../assets/icons/favicon-96x96.png?v=20261209v31">
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/android-icon-192x192.png?v=20261209v31">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-icon-180x180.png?v=20261209v31">
+  <link rel="manifest" href="../site.webmanifest?v=20261209v31">
+  <meta name="msapplication-TileColor" content="#040406">
+  <meta name="msapplication-TileImage" content="../assets/icons/ms-icon-144x144.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&family=Urbanist:wght@700;800&display=swap">
+  <link rel="stylesheet" href="app.css?v=20261212v12">
+</head>
+<body>
+  <a href="#main-content" class="saas-skip-link">Skip to main content</a>
+  <header class="saas-topbar">
+    <div class="saas-topbar-inner">
+      <a href="index.html" class="saas-brand">
+        <span class="saas-brand-logo-wrap"><img src="../assets/icons/logo.png" alt="TSBR Enterprises" class="saas-brand-logo" width="132" height="24"></span>
+        <span>Growth OS</span>
+      </a>
+      <nav class="saas-nav" aria-label="SaaS Navigation">
+        <a href="admin.html">Admin Login</a>
+        <a href="index.html">Dashboard</a>
+        <a href="audit.html" class="is-active">15-Point Audit</a>
+        <a href="planner.html">90-Day Planner</a>
+        <a href="teams.html">Agent Squads</a>
+        <a href="debugger.html">Drop Debugger</a>
+        <a href="billing.html">Billing</a>
+      </nav>
+      <div class="saas-topbar-actions">
+        <button type="button" class="saas-key-btn" id="saas-key-btn">Set Access Code</button>
+        <a href="../index.html" class="saas-back-link">&larr; Main Site</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="saas-wrap" id="main-content" tabindex="-1">
+    <section class="saas-hero">
+      <div>
+        <span class="saas-eyebrow">TSBR Socratic Audit Intake</span>
+        <h1>15-Point Texas Local SEO Audit Wizard</h1>
+        <p>Answer the structured B2B intake below to compute a 5-pillar local visibility score, generate a TSBR Vector Brain SOP-grounded Executive Audit Spec, and store the snapshot in a dedicated tenant namespace.</p>
+      </div>
+      <div class="saas-hero-meta">
+        <span>Endpoint</span>
+        <strong><code>POST /api/saas/audit-run</code></strong>
+        <span>Retrieves <code>internal-sops</code> &rarr; saves to <code>tenant-&lt;slug&gt;</code></span>
+      </div>
+    </section>
+
+    <section class="saas-card">
+      <h2>Client &amp; Market Signals</h2>
+      <div id="audit-error" class="saas-alert" role="alert" style="display:none;margin-bottom:1rem"></div>
+      <form id="saas-audit-form" class="saas-form">
+        <div class="saas-row-2">
+          <div class="saas-field">
+            <label for="audit-business">Business Name *</label>
+            <input type="text" id="audit-business" required placeholder="e.g., Lone Star Industrial HVAC">
+          </div>
+          <div class="saas-field">
+            <label for="audit-website">Website URL</label>
+            <input type="url" id="audit-website" placeholder="https://yourcompany.com">
+          </div>
+        </div>
+
+        <div class="saas-row-2">
+          <div class="saas-field">
+            <label for="audit-metro">Primary Texas Metro</label>
+            <select id="audit-metro">
+              <option value="Arlington / DFW">Arlington / DFW</option>
+              <option value="Dallas">Dallas</option>
+              <option value="Fort Worth">Fort Worth</option>
+              <option value="Houston">Houston</option>
+              <option value="Austin">Austin</option>
+              <option value="San Antonio">San Antonio</option>
+              <option value="Plano / Frisco">Plano / Frisco</option>
+              <option value="Statewide">Texas Statewide (Multi-Branch)</option>
+            </select>
+          </div>
+          <div class="saas-field">
+            <label for="audit-vertical">Commercial B2B Vertical</label>
+            <select id="audit-vertical">
+              <option value="Industrial Equipment & Supply">Industrial Equipment &amp; Supply</option>
+              <option value="Commercial Contracting & Construction">Commercial Contracting &amp; Construction</option>
+              <option value="Manufacturing & Custom Fabrication">Manufacturing &amp; Custom Fabrication</option>
+              <option value="Commercial HVAC & Mechanical">Commercial HVAC &amp; Mechanical</option>
+              <option value="Civil & Structural Engineering">Civil &amp; Structural Engineering</option>
+              <option value="B2B Logistics & Freight">B2B Logistics &amp; Freight</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="saas-row-2">
+          <div class="saas-field">
+            <label for="audit-reviews">Current Verified Google Reviews</label>
+            <input type="number" id="audit-reviews" min="0" value="18">
+          </div>
+          <div class="saas-field">
+            <label for="audit-posts">Google Business Profile Posts / Month</label>
+            <input type="number" id="audit-posts" min="0" value="1">
+          </div>
+        </div>
+
+        <div class="saas-checks">
+          <label><input type="checkbox" id="audit-gbp-claimed" checked> GBP Claimed &amp; Verified</label>
+          <label><input type="checkbox" id="audit-has-schema"> LocalBusiness / FAQPage JSON-LD Installed</label>
+          <label><input type="checkbox" id="audit-ai-cited"> Currently Cited in Google AI Overviews</label>
+        </div>
+
+        <div class="saas-field">
+          <label for="audit-bottleneck">Primary Growth Goal / Ranking Bottleneck</label>
+          <textarea id="audit-bottleneck" rows="2" placeholder="e.g., Stuck outside Top-3 Map Pack in Houston Energy Corridor for commercial chiller repair"></textarea>
+        </div>
+
+        <div>
+          <button type="submit" class="saas-btn" id="audit-submit-btn">Run 15-Point Texas SEO Audit &rarr;</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="audit-output" class="saas-output" aria-live="polite"></section>
+  </main>
+
+  <script src="app.js?v=20261209v8"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+name = "tsbr-enterprises"
+compatibility_date = "2025-05-01"
+pages_build_output_dir = "."
+
+[[d1_databases]]
+binding = "TSBR_DB"
+database_name = "tsbr-growth-os-db"
+database_id = "24a7e9f6-738e-44de-b807-3752ca98861b"

@@ -1,4 +1,4 @@
-#Requires -Version 5.1
+﻿#Requires -Version 5.1
 <#
 .SYNOPSIS
   One-shot production setup: forms, analytics, build, Cloudflare Pages deploy.
@@ -11,7 +11,8 @@ param(
     [string]$GaMeasurementId = "",
     [string]$FormEndpoint = "https://formsubmit.co/hello@tsbrenterprises.com",
     [string]$PagesProject = "tsbr-enterprises",
-    [switch]$SkipDeploy
+    [switch]$SkipDeploy,
+    [switch]$SkipTests
 )
 
 $ErrorActionPreference = "Stop"
@@ -70,6 +71,12 @@ Write-Host "`nBuilding site..."
 python _build.py
 if ($LASTEXITCODE -ne 0) { throw "Build failed" }
 
+if (-not $SkipTests) {
+    Write-Host "`nRunning Superpowers pre-deploy verification gate..."
+    & (Join-Path $PSScriptRoot "run-all-tests.ps1")
+    if ($LASTEXITCODE -ne 0) { throw "Pre-deploy verification gate failed" }
+}
+
 if ($SkipDeploy) {
     Write-Host "Skipping deploy (-SkipDeploy)." -ForegroundColor Yellow
     exit 0
@@ -94,9 +101,44 @@ if (-not $env:CLOUDFLARE_API_TOKEN) {
     exit 0
 }
 
+Write-Host "`nStaging public assets (excluding secrets, SOPs, and build scripts)..."
+$stageDir = Join-Path $env:TEMP "tsbr-pages-dist"
+if (Test-Path $stageDir) { Remove-Item $stageDir -Recurse -Force }
+New-Item -ItemType Directory -Path $stageDir -Force | Out-Null
+
+$excludeList = @("_build.py", "_content.py", "_content_extra.py", "_config.py", "formspree.json",
+    ".env", ".env.example", ".gitignore", "deploy.config.example.json", "deploy.config.json",
+    "scripts", "__pycache__", ".git", "_legacy", ".wrangler", "knowledge", ".agents", "GEMINI.md", "functions")
+$cfgPath = Join-Path $Root "deploy.config.json"
+if (Test-Path $cfgPath) {
+    $cfg = Get-Content $cfgPath -Raw | ConvertFrom-Json
+    if ($cfg.exclude) { $excludeList = @($cfg.exclude) + @("functions") }
+}
+
+$publicFiles = Get-ChildItem -Path $Root -Recurse -File | Where-Object {
+    $rel = $_.FullName.Substring($Root.Length + 1)
+    $skip = $false
+    foreach ($pat in $excludeList) {
+        if ($rel -eq $pat -or $rel -like "$pat\*" -or $rel -like "*\$pat") { $skip = $true; break }
+    }
+    -not $skip
+}
+foreach ($f in $publicFiles) {
+    $rel = $f.FullName.Substring($Root.Length + 1)
+    $destFile = Join-Path $stageDir $rel
+    $destParent = Split-Path $destFile -Parent
+    if (-not (Test-Path $destParent)) { New-Item -ItemType Directory -Path $destParent -Force | Out-Null }
+    Copy-Item $f.FullName $destFile -Force
+}
+Write-Host "Staged $($publicFiles.Count) public files to $stageDir" -ForegroundColor DarkGray
+
 Write-Host "`nDeploying to Cloudflare Pages ($PagesProject)..."
-npx --yes wrangler@latest pages deploy . --project-name $PagesProject --branch main --commit-dirty=true
-if ($LASTEXITCODE -ne 0) { throw "Cloudflare deploy failed" }
+$env:WRANGLER_SEND_METRICS = "false"
+$env:CI = "true"
+npx --yes wrangler pages deploy $stageDir --project-name $PagesProject --branch main --commit-dirty=true
+$deployExit = $LASTEXITCODE
+if (Test-Path $stageDir) { Remove-Item $stageDir -Recurse -Force }
+if ($deployExit -ne 0) { throw "Cloudflare deploy failed" }
 
 Write-Host "`nProduction setup complete." -ForegroundColor Green
 Write-Host "  Preview:  http://localhost:8080"

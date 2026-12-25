@@ -1,0 +1,116 @@
+﻿<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>90-Day Velocity Planner &amp; Workers | TSBR Growth OS</title>
+  <meta name="description" content="Generate verifiable 90-day Texas GBP Velocity sprint plans and dispatch 3 parallel AI SEO execution workers.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#040406">
+  <link rel="shortcut icon" href="../favicon.ico?v=20261209v31">
+  <link rel="icon" href="../favicon.ico?v=20261209v31" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32x32.png?v=20261209v31">
+  <link rel="icon" type="image/png" sizes="16x16" href="../assets/icons/favicon-16x16.png?v=20261209v31">
+  <link rel="icon" type="image/png" sizes="96x96" href="../assets/icons/favicon-96x96.png?v=20261209v31">
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/android-icon-192x192.png?v=20261209v31">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-icon-180x180.png?v=20261209v31">
+  <link rel="manifest" href="../site.webmanifest?v=20261209v31">
+  <meta name="msapplication-TileColor" content="#040406">
+  <meta name="msapplication-TileImage" content="../assets/icons/ms-icon-144x144.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&family=Urbanist:wght@700;800&display=swap">
+  <link rel="stylesheet" href="app.css?v=20261212v12">
+</head>
+<body>
+  <a href="#main-content" class="saas-skip-link">Skip to main content</a>
+  <header class="saas-topbar">
+    <div class="saas-topbar-inner">
+      <a href="index.html" class="saas-brand">
+        <span class="saas-brand-logo-wrap"><img src="../assets/icons/logo.png" alt="TSBR Enterprises" class="saas-brand-logo" width="132" height="24"></span>
+        <span>Growth OS</span>
+      </a>
+      <nav class="saas-nav" aria-label="SaaS Navigation">
+        <a href="admin.html">Admin Login</a>
+        <a href="index.html">Dashboard</a>
+        <a href="audit.html">15-Point Audit</a>
+        <a href="planner.html" class="is-active">90-Day Planner</a>
+        <a href="teams.html">Agent Squads</a>
+        <a href="debugger.html">Drop Debugger</a>
+        <a href="billing.html">Billing</a>
+      </nav>
+      <div class="saas-topbar-actions">
+        <button type="button" class="saas-key-btn" id="saas-key-btn">Set Access Code</button>
+        <a href="../index.html" class="saas-back-link">&larr; Main Site</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="saas-wrap" id="main-content" tabindex="-1">
+    <section class="saas-hero">
+      <div>
+        <span class="saas-eyebrow">TSBR Sprint Planning + Parallel Workers</span>
+        <h1>90-Day GBP Velocity Planner &amp; Execution Workers</h1>
+        <p>Generate a 3-phase Texas Local SEO sprint with explicit verification gates for every deliverable, then dispatch 3 parallel workers simultaneously to draft your weekly GBP post, AEO FAQPage JSON-LD, and B2B review script.</p>
+      </div>
+      <div class="saas-hero-meta">
+        <span>Endpoints</span>
+        <strong><code>/api/saas/plan-generate</code></strong>
+        <strong><code>/api/saas/worker-dispatch</code></strong>
+      </div>
+    </section>
+
+    <section class="saas-card">
+      <h2>Client Sprint Parameters</h2>
+      <div id="plan-error" class="saas-alert" role="alert" style="display:none;margin-bottom:1rem"></div>
+      <div class="saas-form">
+        <div class="saas-row-2">
+          <div class="saas-field">
+            <label for="plan-business">Client Business Name</label>
+            <input type="text" id="plan-business" placeholder="e.g., Lone Star Industrial HVAC">
+          </div>
+          <div class="saas-field">
+            <label for="plan-metro">Target Texas Metro</label>
+            <select id="plan-metro">
+              <option value="Arlington / DFW">Arlington / DFW</option>
+              <option value="Houston">Houston</option>
+              <option value="Dallas">Dallas</option>
+              <option value="Fort Worth">Fort Worth</option>
+              <option value="Austin">Austin</option>
+              <option value="San Antonio">San Antonio</option>
+              <option value="Plano / Frisco">Plano / Frisco</option>
+              <option value="Statewide">Texas Statewide (Multi-Branch)</option>
+            </select>
+          </div>
+        </div>
+        <div class="saas-row-2">
+          <div class="saas-field">
+            <label for="plan-vertical">Commercial Vertical</label>
+            <select id="plan-vertical">
+              <option value="Commercial HVAC & Mechanical">Commercial HVAC &amp; Mechanical</option>
+              <option value="Industrial Equipment & Supply">Industrial Equipment &amp; Supply</option>
+              <option value="Commercial Contracting & Construction">Commercial Contracting &amp; Construction</option>
+              <option value="Manufacturing & Custom Fabrication">Manufacturing &amp; Custom Fabrication</option>
+              <option value="Civil & Structural Engineering">Civil &amp; Structural Engineering</option>
+              <option value="B2B Logistics & Freight">B2B Logistics &amp; Freight</option>
+            </select>
+          </div>
+          <div class="saas-field">
+            <label for="worker-topic">Weekly Worker Focus Topic</label>
+            <input type="text" id="worker-topic" placeholder="e.g., Commercial chiller retrofit for Houston plants">
+          </div>
+        </div>
+        <div style="display:flex;gap:0.75rem;flex-wrap:wrap">
+          <button type="button" class="saas-btn" id="plan-generate-btn">Generate 90-Day Sprint Plan &rarr;</button>
+          <button type="button" class="saas-btn saas-btn--dark" id="worker-dispatch-btn">Dispatch 3 Parallel SEO Workers &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="plan-output" class="saas-output" aria-live="polite"></section>
+    <section id="worker-output" class="saas-output" aria-live="polite"></section>
+  </main>
+
+  <script src="app.js?v=20261209v8"></script>
+</body>
+</html>

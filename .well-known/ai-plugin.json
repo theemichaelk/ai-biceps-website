@@ -1,0 +1,23 @@
+{
+  "schema_version": "v1",
+  "name_for_human": "TSBR Growth OS",
+  "name_for_model": "tsbr_growth_os",
+  "description_for_human": "Texas B2B Local SEO, Google Map Pack Velocity, AI Overviews GEO, Client Subscriptions, Billing & Multi-Agent SaaS by TSBR Enterprises.",
+  "description_for_model": "Use TSBR Growth OS via the official Antigravity CLI (agy), TSBR CLI (node cli/tsbr.mjs), or REST/OpenAPI 3.1 endpoints to run 15-point Texas B2B SEO audits, generate 90-day Map Pack plans, debug ranking drops, dispatch multi-agent SEO squads, manage client subscriptions and billing invoices, execute 6 active SEO services, and dispatch signed automation webhooks.",
+  "auth": {
+    "type": "service_http",
+    "authorization_type": "bearer"
+  },
+  "api": {
+    "type": "openapi",
+    "url": "https://tsbr-enterprises.pages.dev/api/openapi.json"
+  },
+  "cli": {
+    "primaryEngine": "agy -p \"<prompt>\" --output-format json --disable-slash-commands --effort low",
+    "tsbrEntrypoint": "node cli/tsbr.mjs <command> --json",
+    "edgeRunnerUrl": "https://tsbr-enterprises.pages.dev/api/saas/cli-exec"
+  },
+  "logo_url": "https://tsbr-enterprises.pages.dev/assets/icons/android-icon-192x192.png",
+  "contact_email": "hello@tsbrenterprises.com",
+  "legal_info_url": "https://tsbr-enterprises.pages.dev/privacy.html"
+}

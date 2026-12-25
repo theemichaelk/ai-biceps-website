@@ -1,0 +1,54 @@
+# TSBR Enterprises & TSBR Growth OS — Full AI, Antigravity CLI & Automation Reference
+
+## Brand Identity
+- Legal / Brand Name: The Stone Builders Rejected Enterprises (TSBR Enterprises)
+- Headquarters: Arlington, TX (Serving Dallas, Fort Worth, Houston, Austin, San Antonio, Plano/Frisco, Round Rock/Cedar Park, The Woodlands/Katy, and Statewide Texas)
+- Leadership: Michael K. Kaswatuka, Founder & Principal SEO Architect
+- Contact: hello@tsbrenterprises.com
+
+## 4-Tier Texas B2B Subscription Plans
+1. **Starter Audit — 15-Point Audit (`starter-audit`)**: $0 / one-time. Written 15-point Texas SEO audit, Top-3 local competitor breakdown, AI Overview citation snapshot, direct founder review.
+2. **Single Metro — Local Velocity (`local-velocity`)**: $795 / month ($635/mo billed annually). Full GMB Velocity System setup, weekly geo-relevant GBP posts, 70+ Tier-1 & B2B NAP citations, verified review workflow, monthly Map Pack grid report.
+3. **Most Popular — Multi-Metro Growth (`multi-metro-growth`)**: $1,495 / month ($1,195/mo billed annually). Everything in Local Velocity + AI Overview & GEO schema engine, multi-corridor location silos, competitor Map Pack spam defense, TSBR Growth OS client access, direct founder line.
+4. **Statewide — Enterprise Texas (`enterprise-texas`)**: Custom / multi-branch. Everything in Multi-Metro + unlimited Texas branch locations, dedicated tenant Vector Brain, custom cannibalization audits, executive SLA & quarterly roadmap.
+
+## 6 Active Services & 10 Live SaaS Engines
+1. `all-services-overview` — All Services Overview (15-Point Forensic Audit, 90-Day Velocity Plan)
+2. `google-business-profile` — Google Business Profile Velocity (7x7 Map Pack Grid & GBP Optimization, Weekly Geo-Posts, Competitor Spam Defense)
+3. `ai-search-overviews` — AI Search & Overviews (Answer-First GEO Schema Engine, E-E-A-T Grader)
+4. `texas-local-seo` — Texas Local SEO (70+ Tier-1 NAP Citations, Multi-Corridor Location Silos, Cannibalization Scanner)
+5. `b2b-lead-generation` — B2B Lead Generation (Verified Review Workflow, Commercial RFQ Conversion Funnels)
+6. `tsbr-growth-os-saas` — TSBR Growth OS SaaS (Multi-Agent Squads, 4-Phase Ranking Drop Debugger, Tenant Vector Brain)
+
+## Antigravity CLI (`agy`) & Unified TSBR CLI Command Runner (`/api/saas/cli-exec`)
+- Primary Local Text Engine: `agy -p "<prompt>" --output-format json --disable-slash-commands --effort low` (automatic API failover for multimodal tasks or offline runs)
+- Local TSBR CLI: `node cli/tsbr.mjs <command> --json` (or `.\scripts\tsbr.ps1 <command> --json`)
+- Authentication: `X-TSBR-Access-Code: <code>` or `Authorization: Bearer <code>`
+- Structured Commands (19): `search` (public), `ask` (public), `audit`, `plan`, `debug`, `squad`, `cannibalization`, `content-audit`, `subs`, `billing`, `service`, `webhook`, `studio-infographic`, `studio-audio`, `studio-media`, `social`, `social-publish`, `maps`, `doc`
+- Live Catalogs (8): `plans`, `services`, `agents`, `openapi`, `ai-models`, `social-channels`, `texas-grid-templates`, `doc-modes` (`GET /api/saas/cli-exec?catalog=<name>` or `node cli/tsbr.mjs catalog <name>`)
+
+## TSBR Map Pack Harvester & GBP Intelligence Engine (`/api/saas/maps-intel`)
+- 7×7 Texas corridor geo-grid planner (`grid-plan`), CSV/JSON export ingest & Place ID/CID deduplication (`ingest`), 0–100 B2B prospect opportunity scoring, competitor Map Pack spam defense detection, AI Top-3 competitor gap teardown (`analyze-gaps`), and optional self-hosted worker job bridge (`start-job`, `job-status`).
+
+## TSBR Document Intelligence & OCR Engine (`/api/saas/doc-intel`)
+- 3 structured extraction modes: `doc-parse` (PDF/proposal/brochure to reading-order Markdown & tables), `ocr-text` (screenshot/signage/letter OCR), and `nap-extract` (Texas B2B NAP extraction + 0–100 GBP verification/reinstatement readiness score), with automatic Vector Brain indexing to `agency-docs-intel` or `tenant-<slug>`.
+
+## 16-Platform Social Connect Hub (`/api/saas/social-connect`)
+- Platforms: Facebook Business Page, Facebook Pages, Instagram, Twitter/X, YouTube Channel, Pinterest, Snapchat, TikTok, Tumblr, Twitch, Flickr, Medium, LinkedIn, LinkedIn Company Page, Reddit, Quora.
+- Supports Direct API token linkage, Signed HMAC-SHA256 Webhook Bridges (n8n / Make / Zapier), Profile Entity Links, and AI-adapted cross-platform publishing.
+
+## Multimodal AI Creative Studio & Provider Vault
+- Vault Status & Live Ping: `GET/POST /api/saas/ai-providers` (Antigravity CLI Bridge, Google Gemini Arsenal, OpenRouter Multi-LLM Gateway, fal.ai Creative Engine; supports session BYOK headers `X-TSBR-Gemini-Key`, `X-TSBR-OpenRouter-Key`, `X-TSBR-Fal-Key`, `X-TSBR-Agy-Bridge-Url`)
+- Creative Studio: `POST /api/saas/studio` (`mode`: `infographic`, `notebook-audio`, `image`, `flow-video`, `flow-video-poll`, `deep-brief`)
+
+## Automation Webhooks (`https://tsbr-enterprises.pages.dev/api/saas/webhooks`)
+- Outbound Signing: HMAC-SHA256 in `X-TSBR-Signature: sha256=<hex>` header + `X-TSBR-Event` + `X-TSBR-Delivery`
+- Events: `subscription.created`, `subscription.updated`, `invoice.created`, `invoice.paid`, `audit.completed`, `service.executed`, `lead.captured`, `ranking.alert`, `social.published`, `maps.harvested`
+- Inbound Automation Trigger (`POST /api/saas/webhooks` with `action: "inbound-trigger"`):
+  - Supported workflows: `run-audit`, `provision-client`, `create-invoice`, `execute-service`, `run-squad`, `publish-social`, `ingest-maps`
+
+## Quick Local CLI Commands
+- Health & Connectors: `.\scripts\tsbr.ps1 health`
+- Antigravity CLI Status & Ask: `.\scripts\tsbr.ps1 agy status` / `.\scripts\tsbr.ps1 agy ask "Houston Map Pack plan"`
+- Local Authenticated Bridge: `.\scripts\tsbr-agy-bridge.ps1`
+- Generate Agent CLI Configs: `node cli/tsbr.mjs llm-config --client antigravity|claude|cursor|openai|n8n`

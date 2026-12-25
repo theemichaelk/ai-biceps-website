@@ -1,0 +1,1628 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Executive Admin Dashboard, Subscriptions &amp; Billing | TSBR Growth OS</title>
+  <meta name="description" content="TSBR Enterprises Executive Admin & Client Portal — monitor live Texas B2B MRR, sparkline KPIs, revenue velocity charts, client subscriptions, billing & invoices, all 6 active services, and the embedded TSBR Growth OS workspace.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#040406">
+  <link rel="shortcut icon" href="../favicon.ico?v=20261209v33">
+  <link rel="icon" href="../favicon.ico?v=20261209v33" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32x32.png?v=20261209v33">
+  <link rel="icon" type="image/png" sizes="16x16" href="../assets/icons/favicon-16x16.png?v=20261209v33">
+  <link rel="icon" type="image/png" sizes="96x96" href="../assets/icons/favicon-96x96.png?v=20261209v33">
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/android-icon-192x192.png?v=20261209v33">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-icon-180x180.png?v=20261209v33">
+  <link rel="manifest" href="../site.webmanifest?v=20261209v33">
+  <meta name="msapplication-TileColor" content="#040406">
+  <meta name="msapplication-TileImage" content="../assets/icons/ms-icon-144x144.png">
+  <meta name="msapplication-config" content="../browserconfig.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&family=Urbanist:wght@700;800&display=swap">
+  <link rel="stylesheet" href="app.css?v=20261212v13">
+</head>
+<body class="admin-portal-page">
+  <a href="#main-content" class="saas-skip-link">Skip to main content</a>
+  <header class="saas-topbar" id="admin-outer-topbar">
+    <div class="saas-topbar-inner">
+      <a href="index.html" class="saas-brand">
+        <span class="saas-brand-logo-wrap"><img src="../assets/icons/logo.png" alt="TSBR Enterprises" class="saas-brand-logo" width="132" height="24"></span>
+        <span>Admin Portal</span>
+      </a>
+      <nav class="saas-nav" aria-label="SaaS Navigation">
+        <a href="admin.html" class="is-active">Admin Login</a>
+        <a href="index.html">Dashboard</a>
+        <a href="audit.html">15-Point Audit</a>
+        <a href="planner.html">90-Day Planner</a>
+        <a href="teams.html">Agent Squads</a>
+        <a href="debugger.html">Drop Debugger</a>
+        <a href="billing.html">Billing</a>
+      </nav>
+      <div class="saas-topbar-actions">
+        <button type="button" class="saas-key-btn" id="saas-key-btn">Set Access Code</button>
+        <a href="../index.html" class="saas-back-link">&larr; Main Site</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 1. ADMIN / CLIENT PORTAL LOGIN GATE -->
+  <main class="saas-wrap" id="admin-gate-wrap">
+    <section id="admin-login-gate" class="saas-login-shell" aria-label="TSBR Admin and Client Portal Login">
+      <div class="saas-login-logo-plaque">
+        <img src="../assets/icons/logo.png" alt="The Stone Builders Rejected — We Are The Chief Cornerstone" width="192" height="34">
+      </div><br>
+      <span class="saas-eyebrow">TSBR Enterprises &middot; Admin &amp; Client Portal</span>
+      <h1 style="font-size:1.75rem;margin-bottom:0.45rem">Sign In to TSBR Growth OS</h1>
+      <p class="muted" style="margin-bottom:1.1rem">Agency Admins govern live client subscriptions, real-time revenue analytics, client billing &amp; invoicing, and all 6 active services. Subscribed clients sign in with their portal token to access their active plan capabilities.</p>
+
+      <div class="saas-login-tabs" role="tablist" aria-label="Login Mode">
+        <button type="button" class="is-active" data-login-mode="admin" role="tab" aria-selected="true">Agency Admin Login</button>
+        <button type="button" data-login-mode="client" role="tab" aria-selected="false">Client Portal Token</button>
+      </div>
+
+      <div id="admin-login-error" class="saas-alert" role="alert" style="display:none;margin-bottom:0.9rem"></div>
+
+      <form id="admin-login-form" class="saas-form">
+        <input type="hidden" id="admin-login-mode" value="admin">
+        <div class="saas-field" id="admin-email-wrap">
+          <label for="admin-email">Admin Email</label>
+          <input type="email" id="admin-email" value="hello@tsbrenterprises.com" required autocomplete="username">
+        </div>
+        <div class="saas-field">
+          <label for="admin-code" id="admin-code-label">Agency Admin Access Code *</label>
+          <input type="password" id="admin-code" placeholder="Enter TSBR Admin Access Code" required autocomplete="current-password">
+        </div>
+        <div style="display:flex;gap:0.65rem;align-items:center;flex-wrap:wrap">
+          <button type="submit" class="saas-btn" id="admin-login-submit" style="flex:1">Sign In to Admin Dashboard &rarr;</button>
+        </div>
+        <p class="muted" style="font-size:0.78rem;margin:0.15rem 0 0" id="admin-login-hint">
+          Verified live via <code>POST /api/saas/auth-login</code>. Need a subscription? <a href="../index.html#pricing">View Plans &amp; Sign Up &rarr;</a>
+        </p>
+      </form>
+    </section>
+  </main>
+
+  <!-- 2. AUTHENTICATED EXECUTIVE ADMIN DASHBOARD SHELL -->
+  <div id="admin-console" class="exec-shell" style="display:none" data-sidebar-collapsed="false">
+    <!-- Mobile Drawer Backdrop -->
+    <div class="exec-drawer-backdrop" id="exec-drawer-backdrop" aria-hidden="true"></div>
+
+    <!-- Collapsible Left Sidebar Rail / Mobile Drawer -->
+    <aside class="exec-sidebar" id="exec-sidebar" aria-label="Primary Navigation">
+      <div class="exec-sidebar-head">
+        <button type="button" class="exec-workspace-btn" id="exec-workspace-btn" title="TSBR Enterprises — Agency Admin OS">
+          <span class="exec-workspace-mark" aria-hidden="true">
+            <img src="../assets/icons/favicon-96x96.png?v=20261209v33" alt="" width="24" height="24">
+          </span>
+          <span class="exec-workspace-meta">
+            <strong id="exec-ws-name">TSBR Enterprises</strong>
+            <small id="exec-ws-plan">Agency Admin OS</small>
+          </span>
+          <svg class="exec-chevron-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg>
+        </button>
+        <button type="button" class="exec-icon-btn exec-drawer-close" id="exec-drawer-close" aria-label="Close navigation">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+
+      <nav class="exec-nav" aria-label="Admin Dashboard Sections" role="tablist">
+        <div class="exec-nav-group">
+          <p class="exec-nav-heading">Command Center</p>
+          <ul class="exec-nav-list">
+            <li>
+              <button type="button" class="exec-nav-item is-active" data-admin-tab="overview" role="tab" aria-selected="true" title="Overview">
+                <svg class="exec-nav-svg" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+                <span class="exec-nav-label">Overview</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="exec-nav-item" data-admin-tab="subscriptions" role="tab" aria-selected="false" title="Subscriptions &amp; Control">
+                <svg class="exec-nav-svg" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                <span class="exec-nav-label">Subscriptions</span>
+                <span class="exec-nav-badge" id="exec-badge-subs">4</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="exec-nav-item" data-admin-tab="billing" role="tab" aria-selected="false" title="Client Billing &amp; Invoices">
+                <svg class="exec-nav-svg" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                <span class="exec-nav-label">Billing &amp; Invoices</span>
+                <span class="exec-nav-badge exec-nav-badge--accent" id="exec-badge-open">1</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="exec-nav-item" data-admin-tab="services" role="tab" aria-selected="false" title="Active Services (6)">
+                <svg class="exec-nav-svg" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+                <span class="exec-nav-label">Active Services</span>
+                <span class="exec-nav-badge">6</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="exec-nav-item" data-admin-tab="studio" role="tab" aria-selected="false" title="AI Creative Studio (Notebook, Infographic, Audio, Nano Banana, Flow)">
+                <svg class="exec-nav-svg" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>
+                <span class="exec-nav-label">AI Creative Studio</span>
+                <span class="exec-nav-badge exec-nav-badge--accent">AI</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="exec-nav-item" data-admin-tab="maps-intel" role="tab" aria-selected="false" title="Map Pack Harvester &amp; B2B Lead Scorer">
+                <svg class="exec-nav-svg" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
+                <span class="exec-nav-label">Map Pack Harvester</span>
+                <span class="exec-nav-badge exec-nav-badge--accent">7x7</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="exec-nav-item" data-admin-tab="doc-intel" role="tab" aria-selected="false" title="TSBR Document Intelligence &amp; OCR Engine">
+                <svg class="exec-nav-svg" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                <span class="exec-nav-label">Doc Intelligence</span>
+                <span class="exec-nav-badge exec-nav-badge--accent">OCR</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="exec-nav-item" data-admin-tab="growth-os" role="tab" aria-selected="false" title="TSBR Growth OS (/app/)">
+                <svg class="exec-nav-svg" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="7" x="14" y="3" rx="1"/><path d="M10 21V8a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5a1 1 0 0 0-1-1H3"/></svg>
+                <span class="exec-nav-label">Growth OS (/app/)</span>
+                <span class="exec-nav-badge exec-nav-badge--accent">Live</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="exec-nav-item" data-admin-tab="integrations" role="tab" aria-selected="false" title="Antigravity CLI, TSBR CLI &amp; Automations">
+                <svg class="exec-nav-svg" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg>
+                <span class="exec-nav-label">Antigravity CLI</span>
+                <span class="exec-nav-badge exec-nav-badge--accent">AGY</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="exec-nav-item" data-admin-tab="audit-logs" role="tab" aria-selected="false" title="Cloudflare D1 Audit Trail &amp; Webhook Delivery Logs">
+                <svg class="exec-nav-svg" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
+                <span class="exec-nav-label">Audit &amp; Logs</span>
+                <span class="exec-nav-badge">LOG</span>
+              </button>
+            </li>
+          </ul>
+        </div>
+
+        <div class="exec-nav-group">
+          <div class="exec-nav-divider" aria-hidden="true"></div>
+          <p class="exec-nav-heading">Growth OS Engines</p>
+          <ul class="exec-nav-list">
+            <li>
+              <button type="button" class="exec-nav-item" data-quick-embed="audit.html" title="15-Point Audit Engine">
+                <svg class="exec-nav-svg" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+                <span class="exec-nav-label">15-Point Audit</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="exec-nav-item" data-quick-embed="planner.html" title="90-Day Velocity Planner">
+                <svg class="exec-nav-svg" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
+                <span class="exec-nav-label">90-Day Planner</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="exec-nav-item" data-quick-embed="teams.html" title="Multi-Agent Squads">
+                <svg class="exec-nav-svg" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 21a8 8 0 0 0-16 0"/><circle cx="10" cy="8" r="5"/><path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3"/></svg>
+                <span class="exec-nav-label">Agent Squads</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="exec-nav-item" data-quick-embed="debugger.html" title="Ranking Drop Debugger">
+                <svg class="exec-nav-svg" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+                <span class="exec-nav-label">Drop Debugger</span>
+              </button>
+            </li>
+            <li>
+              <a href="../index.html" class="exec-nav-item" title="Back to TSBR Main Site">
+                <svg class="exec-nav-svg" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+                <span class="exec-nav-label">TSBR Main Site</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+
+      <div class="exec-sidebar-foot">
+        <div class="exec-quota-card">
+          <div class="exec-quota-row">
+            <span>Vector Brain Quota</span>
+            <strong id="exec-quota-val">1,153 / 2K</strong>
+          </div>
+          <div class="exec-quota-track" id="exec-quota-track" role="meter" aria-label="TSBR Vector Brain quota used" aria-valuemin="0" aria-valuemax="100" aria-valuenow="58" aria-valuetext="58 percent used">
+            <div class="exec-quota-fill" id="exec-quota-fill" style="width:58%"></div>
+          </div>
+          <p class="exec-quota-sub" id="exec-quota-sub">14 active namespaces &middot; Edge synced</p>
+        </div>
+
+        <div class="exec-account-row">
+          <div class="exec-account-who">
+            <span class="saas-avatar-dot exec-avatar-sm" id="admin-avatar-initials">MK</span>
+            <span class="exec-account-meta">
+              <strong id="admin-session-name">Michael K. Kaswatuka</strong>
+              <small id="admin-session-email">hello@tsbrenterprises.com</small>
+            </span>
+          </div>
+          <div class="exec-account-actions">
+            <button type="button" class="exec-icon-btn" id="admin-logout-btn" title="Sign Out" aria-label="Sign Out">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+            </button>
+            <button type="button" class="exec-icon-btn exec-collapse-btn" id="exec-collapse-btn" title="Collapse sidebar" aria-label="Collapse sidebar" aria-expanded="true">
+              <svg class="exec-collapse-svg" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/><path d="m16 15-3-3 3-3"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Right Pane: Executive Topbar + Scrollable Workspace -->
+    <div class="exec-body">
+      <header class="exec-topbar">
+        <div class="exec-topbar-left">
+          <button type="button" class="exec-icon-btn exec-menu-btn" id="exec-menu-btn" aria-label="Open navigation" aria-expanded="false">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+          </button>
+          <nav aria-label="Breadcrumb" class="exec-breadcrumb">
+            <ol>
+              <li class="exec-bc-root">TSBR Enterprises</li>
+              <li class="exec-bc-sep" aria-hidden="true">/</li>
+              <li class="exec-bc-cur" aria-current="page" id="exec-breadcrumb-current">Overview</li>
+            </ol>
+          </nav>
+          <span class="saas-tag saas-tag--ok" id="admin-session-badge">ADMIN LIVE</span>
+        </div>
+
+        <div class="exec-topbar-right">
+          <label class="exec-search-field" for="exec-global-search">
+            <span class="sr-only">Search invoices and clients</span>
+            <svg class="exec-search-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="search" id="exec-global-search" placeholder="Search invoices &amp; clients" autocomplete="off">
+            <kbd class="exec-kbd" aria-hidden="true">/</kbd>
+          </label>
+
+          <div class="exec-notif-wrap">
+            <button type="button" class="exec-icon-btn" id="exec-notif-btn" aria-label="Notifications" aria-expanded="false" aria-haspopup="true">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+              <span class="exec-notif-dot" id="exec-notif-dot" aria-hidden="true"></span>
+            </button>
+            <div class="exec-notif-popover" id="exec-notif-popover" role="region" aria-label="Recent notifications">
+              <div class="exec-notif-head">
+                <strong>Agency Alerts</strong>
+                <span class="saas-tag" id="exec-notif-count">3 live</span>
+              </div>
+              <div class="exec-notif-list" id="exec-notif-list"></div>
+            </div>
+          </div>
+
+          <button type="button" class="exec-action-btn" id="exec-export-btn">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+            <span>Export</span>
+          </button>
+
+          <button type="button" class="saas-mini-btn saas-mini-btn--red exec-launch-os-btn" id="admin-jump-growth-os">Launch /app/ &rarr;</button>
+        </div>
+      </header>
+
+      <main class="exec-main" id="exec-main-scroll">
+        <div class="exec-container" id="main-content" tabindex="-1">
+          <!-- TAB 0: EXECUTIVE OVERVIEW (AppDashboardShell Analytics) -->
+          <section class="saas-tab-panel is-active" id="tab-overview" role="tabpanel">
+            <div class="exec-page-head">
+              <div>
+                <h1 class="exec-page-title" id="exec-overview-title">Overview</h1>
+                <p class="exec-page-sub" id="exec-range-subtitle">Last 30 days &middot; compared with the previous period &middot; <span id="admin-session-meta">All 4 Plans, Live Billing &amp; 6 Active Services Governed</span></p>
+              </div>
+              <div class="exec-range-group" id="exec-range-group" role="radiogroup" aria-label="Date range">
+                <span class="exec-range-thumb" id="exec-range-thumb" aria-hidden="true"></span>
+                <button type="button" role="radio" aria-checked="false" aria-label="Last 7 days" tabindex="-1" data-range="7d">7D</button>
+                <button type="button" role="radio" aria-checked="true" aria-label="Last 30 days" tabindex="0" data-range="30d" class="is-active">30D</button>
+                <button type="button" role="radio" aria-checked="false" aria-label="Last 90 days" tabindex="-1" data-range="90d">90D</button>
+                <button type="button" role="radio" aria-checked="false" aria-label="Last 12 months" tabindex="-1" data-range="12m">12M</button>
+              </div>
+            </div>
+
+            <!-- 4 Executive KPI Cards with Monotone Sparklines -->
+            <section class="exec-kpi-grid" id="exec-kpi-grid" aria-label="Key metrics"></section>
+
+            <!-- Revenue Velocity Area Chart + Tier/Channel Breakdown -->
+            <div class="exec-analytics-grid">
+              <section class="exec-card exec-chart-card" aria-label="Revenue velocity chart">
+                <div class="exec-card-head">
+                  <div>
+                    <h2 class="exec-card-label">Net Revenue &amp; MRR Velocity</h2>
+                    <div class="exec-chart-headline">
+                      <strong class="exec-chart-total" id="exec-chart-total">$0</strong>
+                      <span class="exec-delta-pill is-good" id="exec-chart-delta">+0.0%</span>
+                      <span class="exec-chart-vs" id="exec-chart-vs">vs $0 prior</span>
+                    </div>
+                  </div>
+                  <div class="exec-view-toggle" role="group" aria-label="Revenue view">
+                    <button type="button" id="exec-chart-view-chart" class="is-active" aria-pressed="true" data-chart-view="chart">
+                      <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M7 11.207a.5.5 0 0 1 .146-.353l2-2a.5.5 0 0 1 .708 0l3.292 3.292a.5.5 0 0 0 .708 0l4.292-4.292a.5.5 0 0 1 .854.353V16a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1z"/></svg>
+                      Chart
+                    </button>
+                    <button type="button" id="exec-chart-view-table" aria-pressed="false" data-chart-view="table">
+                      <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2V9M9 21H5a2 2 0 0 1-2-2V9m0 0h18"/></svg>
+                      Table
+                    </button>
+                  </div>
+                </div>
+
+                <div class="exec-chart-stage" id="exec-chart-stage"></div>
+                <div class="exec-chart-table-wrap" id="exec-chart-table-wrap" style="display:none"></div>
+
+                <div class="exec-chart-foot">
+                  <div class="exec-legend">
+                    <span><i class="exec-legend-line exec-legend-line--cur"></i>Current period</span>
+                    <span><i class="exec-legend-line exec-legend-line--prev"></i>Prior period</span>
+                  </div>
+                  <span class="exec-chart-hint">Hover or use &larr; &rarr; keys</span>
+                </div>
+              </section>
+
+              <section class="exec-card exec-channel-card" aria-label="Revenue by subscription tier">
+                <div class="exec-card-head" style="margin-bottom:1rem">
+                  <div>
+                    <h2 class="exec-card-label">Revenue by Tier</h2>
+                    <p class="exec-channel-sub" id="exec-channel-total">$0 total tracked</p>
+                  </div>
+                </div>
+                <ol class="exec-channel-list" id="exec-channel-list"></ol>
+              </section>
+            </div>
+
+            <!-- Sortable, Filterable, Paginated Invoices & Subscriptions Ledger -->
+            <section class="exec-card exec-orders-card" aria-label="Recent client invoices and subscriptions">
+              <div class="exec-orders-head">
+                <div>
+                  <h2 class="exec-card-title">Recent Client Invoices &amp; Retainers</h2>
+                  <p class="exec-orders-sub" id="exec-orders-summary">Showing 0 results</p>
+                </div>
+                <div class="exec-status-filters" id="exec-status-filters" role="group" aria-label="Filter by invoice status"></div>
+              </div>
+
+              <div class="exec-mobile-search-wrap">
+                <label class="exec-search-field exec-search-field--mobile" for="exec-mobile-search">
+                  <span class="sr-only">Search invoices</span>
+                  <svg class="exec-search-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                  <input type="search" id="exec-mobile-search" data-mobile-search placeholder="Search invoice, client, email, metro..." autocomplete="off">
+                </label>
+              </div>
+
+              <div class="exec-table-wrap">
+                <table class="exec-orders-table">
+                  <thead>
+                    <tr>
+                      <th aria-sort="none"><button type="button" class="exec-sort-btn" data-sort="id">Invoice <span class="exec-sort-ind" aria-hidden="true"></span></button></th>
+                      <th aria-sort="none"><button type="button" class="exec-sort-btn" data-sort="customer">Client <span class="exec-sort-ind" aria-hidden="true"></span></button></th>
+                      <th aria-sort="none"><button type="button" class="exec-sort-btn" data-sort="status">Status <span class="exec-sort-ind" aria-hidden="true"></span></button></th>
+                      <th aria-sort="none"><button type="button" class="exec-sort-btn" data-sort="channel">Plan &amp; Metro <span class="exec-sort-ind" aria-hidden="true"></span></button></th>
+                      <th aria-sort="descending"><button type="button" class="exec-sort-btn" data-sort="date">Date <span class="exec-sort-ind" aria-hidden="true"></span></button></th>
+                      <th aria-sort="none" class="is-right"><button type="button" class="exec-sort-btn is-right" data-sort="amount">Amount <span class="exec-sort-ind" aria-hidden="true"></span></button></th>
+                      <th class="is-right">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="exec-orders-body"></tbody>
+                </table>
+              </div>
+
+              <div class="exec-orders-foot">
+                <span class="exec-orders-showing" id="exec-orders-showing">Showing 0 of 0</span>
+                <div class="exec-pager">
+                  <button type="button" class="exec-icon-btn" id="exec-page-prev" aria-label="Previous page" disabled>
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+                  </button>
+                  <span class="exec-page-indicator" id="exec-page-indicator">1 / 1</span>
+                  <button type="button" class="exec-icon-btn" id="exec-page-next" aria-label="Next page" disabled>
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                  </button>
+                </div>
+              </div>
+            </section>
+          </section>
+
+          <!-- TAB 1: SUBSCRIPTIONS & FULL ADMIN CONTROL -->
+          <section class="saas-tab-panel" id="tab-subscriptions" role="tabpanel">
+            <div class="exec-page-head">
+              <div>
+                <h1 class="exec-page-title">Subscriptions &amp; Control</h1>
+                <p class="exec-page-sub">Provision live Texas B2B subscriptions, control per-client entitlements, and govern isolated tenant Vector Brains.</p>
+              </div>
+              <div class="u-row-gap">
+                <button type="button" class="saas-mini-btn" id="admin-refresh-subs">Refresh Live Roster</button>
+              </div>
+            </div>
+
+            <!-- Live Subscription Snapshot Strip (retains legacy KPI IDs for live updates) -->
+            <section class="saas-grid-4 u-mb-md" aria-label="Subscription Summary KPIs">
+              <div class="saas-kpi">
+                <span id="kpi-1-label">Active Subscriptions</span>
+                <strong id="admin-kpi-clients">4</strong>
+                <small id="kpi-1-sub">Live Signups + Agency Roster</small>
+              </div>
+              <div class="saas-kpi">
+                <span>Active Services &amp; Engines</span>
+                <strong id="admin-kpi-services">6 / 6</strong>
+                <small>10 Live TSBR Growth OS Engines</small>
+              </div>
+              <div class="saas-kpi">
+                <span id="kpi-3-label">Tracked MRR / Collected</span>
+                <strong id="admin-kpi-mrr">$2,130+</strong>
+                <small id="admin-kpi-collected">Live Invoice Ledger Synced</small>
+              </div>
+              <div class="saas-kpi">
+                <span>Embedded Workspace</span>
+                <strong style="font-size:1.2rem;margin-top:0.45rem">/app/</strong>
+                <small id="admin-kpi-origin">Embedded &amp; Ready</small>
+              </div>
+            </section>
+
+            <!-- Client Subscriber Self-Summary Banner (shown only in Client Portal mode) -->
+            <article class="saas-card" id="client-self-summary" style="display:none;margin-bottom:1.5rem"></article>
+
+            <div id="admin-only-subs-wrap">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem;margin-bottom:0.9rem">
+                <div>
+                  <h2 style="margin:0 0 0.2rem">4-Tier Texas B2B Subscription Catalog &amp; SaaS Capabilities</h2>
+                  <p class="muted u-m0">Every tier maps 1-to-1 to live TSBR Growth OS modules. Click any plan to pre-fill provisioning below.</p>
+                </div>
+                <div class="saas-login-tabs u-m0" role="group" aria-label="Plan Billing View">
+                  <button type="button" class="is-active" data-admin-billing="monthly">Monthly</button>
+                  <button type="button" data-admin-billing="yearly">Annual (Save 20%)</button>
+                </div>
+              </div>
+
+              <div class="saas-plans-grid" id="admin-plans-grid"></div>
+
+              <article class="saas-card" style="margin-bottom:1.5rem">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap;margin-bottom:0.5rem">
+                  <h2 class="u-m0">Offer &amp; Provision Client Subscription</h2>
+                  <span class="saas-tag">POST /api/saas/subscriptions</span>
+                </div>
+                <p class="muted">Create a live Texas B2B client subscription, provision an isolated <code>tenant-*</code> Vector Brain namespace + portal token, and generate direct offer &amp; client login links.</p>
+                <div id="admin-sub-error" class="saas-alert" role="alert" style="display:none;margin-bottom:0.85rem"></div>
+                <form id="admin-sub-form" class="saas-form">
+                  <div class="saas-row-2">
+                    <div class="saas-field">
+                      <label for="sub-biz">Client Business Name *</label>
+                      <input type="text" id="sub-biz" required placeholder="e.g., Alamo Commercial Roofing">
+                    </div>
+                    <div class="saas-field">
+                      <label for="sub-contact">Primary Decision Maker</label>
+                      <input type="text" id="sub-contact" placeholder="e.g., Carlos Mendoza">
+                    </div>
+                  </div>
+                  <div class="saas-row-2">
+                    <div class="saas-field">
+                      <label for="sub-email">Client Email *</label>
+                      <input type="email" id="sub-email" required placeholder="owner@texascompany.com">
+                    </div>
+                    <div class="saas-field">
+                      <label for="sub-metro">Primary Texas Metro *</label>
+                      <select id="sub-metro">
+                        <option value="Arlington / DFW">Arlington / DFW</option>
+                        <option value="Dallas">Dallas</option>
+                        <option value="Fort Worth">Fort Worth</option>
+                        <option value="Houston">Houston</option>
+                        <option value="Austin">Austin</option>
+                        <option value="San Antonio">San Antonio</option>
+                        <option value="Plano / Frisco">Plano / Frisco</option>
+                        <option value="Statewide">Statewide Texas (Multi-Branch)</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="saas-row-2">
+                    <div class="saas-field">
+                      <label for="sub-vertical">Commercial Vertical</label>
+                      <select id="sub-vertical">
+                        <option value="Commercial HVAC & Mechanical">Commercial HVAC &amp; Mechanical</option>
+                        <option value="Industrial Manufacturing">Industrial Manufacturing</option>
+                        <option value="Commercial Construction & Roofing">Commercial Construction &amp; Roofing</option>
+                        <option value="B2B Logistics & Freight">B2B Logistics &amp; Freight</option>
+                        <option value="Civil & Industrial Engineering">Civil &amp; Industrial Engineering</option>
+                        <option value="Commercial Electrical">Commercial Electrical</option>
+                      </select>
+                    </div>
+                    <div class="saas-field">
+                      <label for="sub-plan">Subscription Tier *</label>
+                      <select id="sub-plan">
+                        <option value="starter-audit">Starter Audit — 15-Point Audit ($0 / one-time)</option>
+                        <option value="local-velocity">Single Metro — Local Velocity ($795 / month)</option>
+                        <option value="multi-metro-growth" selected>Most Popular — Multi-Metro Growth ($1,495 / month)</option>
+                        <option value="enterprise-texas">Statewide — Enterprise Texas (Custom / multi-branch)</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="saas-row-2">
+                    <div class="saas-field">
+                      <label for="sub-billing">Billing Interval</label>
+                      <select id="sub-billing">
+                        <option value="monthly">Monthly</option>
+                        <option value="yearly">Annual (Save 20%)</option>
+                        <option value="one-time">One-Time (Starter Audit)</option>
+                        <option value="custom">Custom / Multi-Branch SLA</option>
+                      </select>
+                    </div>
+                    <div class="saas-field">
+                      <label for="sub-branches">Texas Branch Locations</label>
+                      <input type="number" id="sub-branches" min="1" max="100" value="2">
+                    </div>
+                  </div>
+                  <div style="display:flex;gap:0.75rem;flex-wrap:wrap">
+                    <button type="submit" class="saas-btn" id="admin-sub-submit">Provision Client &amp; Generate Offer Link &rarr;</button>
+                  </div>
+                </form>
+                <div id="admin-sub-result" class="saas-output" aria-live="polite"></div>
+              </article>
+
+              <article class="saas-card">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap;margin-bottom:0.85rem">
+                  <div>
+                    <h2 style="margin:0 0 0.2rem">Active Client Subscriptions Roster &amp; Admin Control</h2>
+                    <p class="muted u-m0">Website signups appear automatically. Manage plan tiers, custom feature overrides, billing status, tokens, invoices, or launch any client in <code>/app/</code>.</p>
+                  </div>
+                </div>
+                <div class="saas-table-wrap">
+                  <table class="saas-table">
+                    <thead>
+                      <tr>
+                        <th>Client &amp; Metro</th>
+                        <th>Plan &amp; Status</th>
+                        <th>Entitlements</th>
+                        <th>Portal Token &amp; Tenant Brain</th>
+                        <th>Admin Controls</th>
+                      </tr>
+                    </thead>
+                    <tbody id="admin-roster-body"></tbody>
+                  </table>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- TAB 2: REAL CLIENT BILLING & INVOICING -->
+          <section class="saas-tab-panel" id="tab-billing" role="tabpanel">
+            <div class="exec-page-head">
+              <div>
+                <h1 class="exec-page-title">Client Billing &amp; Invoices</h1>
+                <p class="exec-page-sub">Generate live hosted invoices, launch Stripe Checkout sessions, record settlements, and sync client activation.</p>
+              </div>
+              <button type="button" class="saas-mini-btn" id="admin-refresh-billing">Refresh Ledger</button>
+            </div>
+
+            <div class="saas-grid-4 u-mb-md">
+              <div class="saas-kpi">
+                <span>Collected Revenue</span>
+                <strong id="bill-kpi-collected">$2,130</strong>
+                <small>Settled Paid Invoices</small>
+              </div>
+              <div class="saas-kpi">
+                <span>Open / Pending</span>
+                <strong id="bill-kpi-open">$4,650</strong>
+                <small>Awaiting Client Settlement</small>
+              </div>
+              <div class="saas-kpi">
+                <span>Total Invoices</span>
+                <strong id="bill-kpi-count">3</strong>
+                <small>Persisted to TSBR Billing Ledger</small>
+              </div>
+              <div class="saas-kpi">
+                <span>Payment Checkout</span>
+                <strong id="bill-kpi-stripe" style="font-size:1.15rem;margin-top:0.55rem">Hosted Live</strong>
+                <small>Stripe API + Hosted Client Pay Portal</small>
+              </div>
+            </div>
+
+            <article class="saas-card" id="admin-create-invoice-card" style="margin-bottom:1.5rem">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap;margin-bottom:0.5rem">
+                <h2 class="u-m0">Bill Client — Create Live Invoice &amp; Payment Link</h2>
+                <span class="saas-tag">POST /api/saas/billing</span>
+              </div>
+              <p class="muted">Select any subscribed client to issue an itemized invoice with live hosted checkout (<code>/app/billing.html?inv=...</code>) and automatic Stripe Checkout Session creation when configured.</p>
+              <div id="admin-bill-error" class="saas-alert" role="alert" style="display:none;margin-bottom:0.85rem"></div>
+              <form id="admin-bill-form" class="saas-form">
+                <div class="saas-row-2">
+                  <div class="saas-field">
+                    <label for="inv-client-select">Select Subscribed Client *</label>
+                    <select id="inv-client-select" required></select>
+                  </div>
+                  <div class="saas-field">
+                    <label for="inv-due-date">Due Date</label>
+                    <input type="date" id="inv-due-date">
+                  </div>
+                </div>
+                <div class="saas-row-2">
+                  <div class="saas-field">
+                    <label for="inv-custom-amount">Base Plan Amount Override (USD, optional)</label>
+                    <input type="number" id="inv-custom-amount" min="0" step="1" placeholder="Leave blank to use subscription rate">
+                  </div>
+                  <div class="saas-field">
+                    <label for="inv-setup-fee">Onboarding / Setup Fee (USD)</label>
+                    <input type="number" id="inv-setup-fee" min="0" step="1" value="0">
+                  </div>
+                </div>
+                <div class="saas-row-2">
+                  <div class="saas-field">
+                    <label for="inv-discount">Partner Discount (USD)</label>
+                    <input type="number" id="inv-discount" min="0" step="1" value="0">
+                  </div>
+                  <div class="saas-field">
+                    <label for="inv-notes">Invoice Notes</label>
+                    <input type="text" id="inv-notes" placeholder="e.g., Monthly Texas Map Pack &amp; TSBR Growth OS retainer">
+                  </div>
+                </div>
+                <div>
+                  <button type="submit" class="saas-btn" id="admin-bill-submit">Create Live Invoice &amp; Checkout Link &rarr;</button>
+                </div>
+              </form>
+              <div id="admin-bill-result" class="saas-output" aria-live="polite"></div>
+            </article>
+
+            <article class="saas-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap;margin-bottom:0.85rem">
+                <div>
+                  <h2 style="margin:0 0 0.2rem">Client Invoices &amp; Payment Ledger</h2>
+                  <p class="muted u-m0">Open hosted client invoices, record payments (auto-activates client subscription), mark overdue, or issue refunds.</p>
+                </div>
+              </div>
+              <div class="saas-table-wrap">
+                <table class="saas-table">
+                  <thead>
+                    <tr>
+                      <th>Invoice &amp; Due Date</th>
+                      <th>Client &amp; Plan</th>
+                      <th>Amount (USD)</th>
+                      <th>Status &amp; Method</th>
+                      <th>Billing Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="admin-invoices-body"></tbody>
+                </table>
+              </div>
+            </article>
+          </section>
+
+          <!-- TAB 3: REAL ACTIVE SERVICES & SUBSCRIPTION FULFILLMENT -->
+          <section class="saas-tab-panel" id="tab-services" role="tabpanel">
+            <div class="exec-page-head">
+              <div>
+                <h1 class="exec-page-title">Active Services &amp; Fulfillment</h1>
+                <p class="exec-page-sub">Execute live deliverables across all 6 TSBR services &amp; 10 SaaS engines with subscription gating.</p>
+              </div>
+            </div>
+
+            <article class="saas-card" style="margin-bottom:1.25rem">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.85rem">
+                <div>
+                  <h2 style="margin:0 0 0.2rem">Client Subscription Context &amp; Gating</h2>
+                  <p class="muted u-m0">Select a client subscription to inspect live unlocked vs. locked deliverables across all 6 TSBR services.</p>
+                </div>
+                <div style="display:flex;gap:0.65rem;align-items:center;flex-wrap:wrap">
+                  <select id="svc-client-select" aria-label="Select Client Subscription Context" style="padding:0.46rem 0.75rem;border-radius:9px;border:1px solid var(--saas-border-strong);background:var(--saas-bg-2);color:#fff;font:inherit;font-size:0.82rem"></select>
+                  <label id="svc-override-wrap" style="display:inline-flex;align-items:center;gap:0.4rem;font-size:0.8rem;color:#e4e4ec;cursor:pointer">
+                    <input type="checkbox" id="svc-admin-override" style="accent-color:var(--saas-red)">
+                    <span>Admin Override</span>
+                  </label>
+                </div>
+              </div>
+            </article>
+
+            <div id="svc-exec-error" class="saas-alert" role="alert" style="display:none;margin-bottom:1rem"></div>
+            <div id="svc-exec-output" class="saas-output" style="margin-top:0;margin-bottom:1.25rem" aria-live="polite"></div>
+
+            <div class="saas-service-grid" id="admin-services-grid"></div>
+          </section>
+
+          <!-- TAB 3.5: TSBR MULTIMODAL AI CREATIVE STUDIO & PROVIDER KEY VAULT -->
+          <section class="saas-tab-panel" id="tab-studio" role="tabpanel">
+            <div class="exec-page-head">
+              <div>
+                <h1 class="exec-page-title">AI Creative Studio &amp; Provider Vault</h1>
+                <p class="exec-page-sub">Notebook Infographic Maker, Notebook Audio Overview (Gemini 3.8 Flash TTS WAV), Nano Banana &amp; fal.ai Visuals, Google Flow Video, and Gemini 4 Deep Briefs.</p>
+              </div>
+              <div class="u-row-gap">
+                <button type="button" class="saas-mini-btn" id="studio-byok-toggle">Client / Session BYOK Keys</button>
+                <button type="button" class="saas-mini-btn saas-mini-btn--red" id="studio-ping-btn">Ping All 3 Providers Live</button>
+              </div>
+            </div>
+
+            <!-- Live 3-Provider Vault Strip (Gemini, OpenRouter, fal.ai) -->
+            <section class="studio-vault-grid" id="studio-vault-grid" aria-label="AI Provider Vault">
+              <article class="studio-vault-card">
+                <div class="studio-vault-top">
+                  <strong>Google Gemini Arsenal</strong>
+                  <span class="saas-tag saas-tag--ok" id="vault-gemini-status">ARMED</span>
+                </div>
+                <small id="vault-gemini-meta">Gemini 3.5 Flash-Lite &middot; Gemini 3.8 TTS &middot; Nano Banana 3 &middot; Gemini 4</small>
+              </article>
+              <article class="studio-vault-card">
+                <div class="studio-vault-top">
+                  <strong>OpenRouter Gateway</strong>
+                  <span class="saas-tag saas-tag--ok" id="vault-openrouter-status">ARMED</span>
+                </div>
+                <small id="vault-openrouter-meta">Gemini 4 Neon &amp; Carbon &middot; Claude 5.5 &middot; GPT-6.2 &middot; Perplexity Sonar</small>
+              </article>
+              <article class="studio-vault-card">
+                <div class="studio-vault-top">
+                  <strong>fal.ai Creative Engine</strong>
+                  <span class="saas-tag saas-tag--ok" id="vault-fal-status">ARMED</span>
+                </div>
+                <small id="vault-fal-meta">Nano Banana &middot; Flux Schnell / Pro &middot; MiniMax &amp; Kling Flow Video</small>
+              </article>
+            </section>
+            <div id="studio-ping-output" class="saas-output" style="margin-top:0;margin-bottom:1rem" aria-live="polite"></div>
+
+            <!-- Optional Client / Admin Session BYOK Vault Drawer -->
+            <article class="saas-card" id="studio-byok-panel" style="display:none;margin-bottom:1.2rem">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:0.65rem;flex-wrap:wrap;margin-bottom:0.45rem">
+                <h2 class="u-m0">Session BYOK Provider Keys (Optional Client Override)</h2>
+                <span class="saas-tag">Stored in sessionStorage only</span>
+              </div>
+              <p class="muted" style="margin-bottom:0.8rem">Agency Vault keys in <code>.env</code> / Cloudflare Secrets are active by default for all tools. Clients or admins may optionally supply session-only keys below to bill usage directly to their own provider accounts.</p>
+              <div class="saas-row-3">
+                <div class="saas-field">
+                  <label for="byok-gemini">Gemini API Key (Optional)</label>
+                  <input type="password" id="byok-gemini" placeholder="Leave blank to use Agency Vault" autocomplete="off">
+                </div>
+                <div class="saas-field">
+                  <label for="byok-openrouter">OpenRouter API Key (Optional)</label>
+                  <input type="password" id="byok-openrouter" placeholder="Leave blank to use Agency Vault" autocomplete="off">
+                </div>
+                <div class="saas-field">
+                  <label for="byok-fal">fal.ai Key (Optional)</label>
+                  <input type="password" id="byok-fal" placeholder="Leave blank to use Agency Vault" autocomplete="off">
+                </div>
+              </div>
+              <div style="display:flex;gap:0.55rem;flex-wrap:wrap;margin-top:0.6rem">
+                <button type="button" class="saas-btn" id="studio-byok-save">Save Session Overrides</button>
+                <button type="button" class="saas-mini-btn" id="studio-byok-clear">Clear Session Overrides</button>
+              </div>
+            </article>
+
+            <!-- 5-Mode Studio Selector -->
+            <div class="saas-login-tabs" id="studio-mode-tabs" role="tablist" aria-label="AI Creative Studio Modes" style="flex-wrap:wrap">
+              <button type="button" class="is-active" data-studio-mode="infographic" role="tab" aria-selected="true">Infographic Maker</button>
+              <button type="button" data-studio-mode="notebook-audio" role="tab" aria-selected="false">Notebook Audio Overview</button>
+              <button type="button" data-studio-mode="image" role="tab" aria-selected="false">Nano Banana / fal.ai Image</button>
+              <button type="button" data-studio-mode="flow-video" role="tab" aria-selected="false">Google Flow Video</button>
+              <button type="button" data-studio-mode="deep-brief" role="tab" aria-selected="false">Gemini 4 Deep Brief</button>
+            </div>
+
+            <article class="saas-card" style="margin-bottom:1.25rem">
+              <div id="studio-error" class="saas-alert" role="alert" style="display:none;margin-bottom:0.85rem"></div>
+              <form id="studio-form" class="saas-form">
+                <input type="hidden" id="studio-mode-input" value="infographic">
+                <div class="saas-row-3">
+                  <div class="saas-field">
+                    <label for="studio-biz">Client Business Name</label>
+                    <input type="text" id="studio-biz" value="Lone Star Industrial HVAC" required>
+                  </div>
+                  <div class="saas-field">
+                    <label for="studio-metro">Texas Metro Corridor</label>
+                    <select id="studio-metro">
+                      <option value="Houston">Houston</option>
+                      <option value="Dallas">Dallas</option>
+                      <option value="Fort Worth">Fort Worth</option>
+                      <option value="Arlington / DFW">Arlington / DFW</option>
+                      <option value="Austin">Austin</option>
+                      <option value="San Antonio">San Antonio</option>
+                      <option value="Statewide Texas">Statewide Texas</option>
+                    </select>
+                  </div>
+                  <div class="saas-field" id="studio-model-wrap">
+                    <label for="studio-model">AI Model (Gemini 4 / OpenRouter / fal.ai)</label>
+                    <select id="studio-model">
+                      <option value="antigravity-cli:default">Antigravity CLI (agy) Headless (Primary Text &rarr; Auto API Fallback)</option>
+                      <option value="openrouter:google/gemini-4-neon">Gemini 4 Neon (via OpenRouter)</option>
+                      <option value="openrouter:google/gemini-4-carbon">Gemini 4 Carbon (Deep Strategy)</option>
+                      <option value="gemini:gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite (Direct Fast)</option>
+                      <option value="gemini:gemini-4-hydrogen">Gemini 4 Hydrogen (Direct + Failover)</option>
+                      <option value="openrouter:anthropic/claude-sonnet-5.5">Claude Sonnet 5.5 (OpenRouter)</option>
+                      <option value="openrouter:openai/gpt-6.2-astra">GPT-6.2 Astra (OpenRouter)</option>
+                      <option value="openrouter:perplexity/sonar-pro">Perplexity Sonar Pro (Live Web)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="saas-field">
+                  <label for="studio-topic" id="studio-topic-label">Topic, Brief Title, or Visual Prompt *</label>
+                  <input type="text" id="studio-topic" required value="90-Day Houston Map Pack & AI Overview Velocity Blueprint">
+                </div>
+
+                <div class="saas-field" id="studio-notes-wrap">
+                  <label for="studio-notes">Notebook Source Notes, Audit Findings, or Key Stats (Optional)</label>
+                  <textarea id="studio-notes" rows="3" placeholder="Paste client audit findings, competitor Map Pack gaps, or key B2B numbers to distill into your infographic, audio briefing, or video storyboard..."></textarea>
+                </div>
+
+                <div class="saas-row-3" id="studio-media-opts">
+                  <div class="saas-field" id="studio-img-model-wrap">
+                    <label for="studio-img-model">Image / Nano Banana Engine</label>
+                    <select id="studio-img-model">
+                      <option value="fal:fal-ai/nano-banana">Nano Banana (fal.ai)</option>
+                      <option value="fal:fal-ai/flux/schnell">fal.ai Flux Schnell (Ultra-Fast HD)</option>
+                      <option value="fal:fal-ai/flux-pro/v1.1">fal.ai Flux Pro v1.1 (Editorial)</option>
+                      <option value="gemini:gemini-nano-banana-3">Gemini Nano Banana 3 (Direct + Failover)</option>
+                    </select>
+                  </div>
+                  <div class="saas-field" id="studio-voice-wrap" style="display:none">
+                    <label for="studio-voice">Notebook Audio Voice (Gemini 3.8 TTS)</label>
+                    <select id="studio-voice">
+                      <option value="Kore">Kore — Executive Strategist</option>
+                      <option value="Puck">Puck — Energetic Host</option>
+                      <option value="Charon">Charon — Deep Broadcast</option>
+                      <option value="Aoede">Aoede — Clear Editorial</option>
+                      <option value="Fenrir">Fenrir — Bold Authority</option>
+                    </select>
+                  </div>
+                  <div class="saas-field" id="studio-aspect-wrap">
+                    <label for="studio-aspect">Aspect Ratio</label>
+                    <select id="studio-aspect">
+                      <option value="landscape_16_9">16:9 Widescreen Editorial</option>
+                      <option value="square">1:1 Square GBP / LinkedIn</option>
+                      <option value="portrait_9_16">9:16 Vertical Reel / Infographic</option>
+                    </select>
+                  </div>
+                  <div class="saas-field" id="studio-extra-toggle-wrap" style="justify-content:flex-end">
+                    <label style="display:inline-flex;align-items:center;gap:0.45rem;cursor:pointer;color:#ececf4;margin-top:1.45rem">
+                      <input type="checkbox" id="studio-extra-toggle" style="accent-color:var(--saas-red)">
+                      <span id="studio-extra-toggle-label">Also render AI Visual (Nano Banana / fal.ai)</span>
+                    </label>
+                  </div>
+                </div>
+
+                <div style="display:flex;gap:0.65rem;flex-wrap:wrap;align-items:center">
+                  <button type="submit" class="saas-btn" id="studio-run-btn">Generate Notebook Infographic &rarr;</button>
+                  <span class="muted" style="font-size:0.78rem" id="studio-engine-hint">Powered live by Gemini Arsenal + OpenRouter + fal.ai</span>
+                </div>
+              </form>
+            </article>
+
+            <!-- Live Creative Studio Render Canvas -->
+            <div id="studio-output" class="saas-output" aria-live="polite"></div>
+          </section>
+
+          <!-- TAB 3.7: TSBR MAP PACK HARVESTER, 7x7 GEO-GRID & B2B LEAD SCORER -->
+          <section class="saas-tab-panel" id="tab-maps-intel" role="tabpanel">
+            <div class="exec-page-head">
+              <div>
+                <h1 class="exec-page-title">Map Pack Harvester &amp; GBP Intelligence</h1>
+                <p class="exec-page-sub">Plan 7&times;7 Texas corridor geo-grids, ingest Maps CSV/JSON exports, score B2B prospects (0&ndash;100), detect competitor Map Pack spam, and sync to TSBR Vector Brain.</p>
+              </div>
+              <div class="u-row-gap">
+                <button type="button" class="saas-mini-btn" id="maps-load-sample-btn">Load Texas Sample Harvest</button>
+                <button type="button" class="saas-mini-btn saas-mini-btn--red" id="maps-export-csv-btn">Export Scored Leads CSV</button>
+              </div>
+            </div>
+
+            <section class="saas-grid-4 u-mb-md" aria-label="Harvested Map Pack KPIs">
+              <div class="saas-kpi">
+                <span>Harvested Listings</span>
+                <strong id="maps-kpi-total">4</strong>
+                <small>Deduplicated by Place ID / CID</small>
+              </div>
+              <div class="saas-kpi">
+                <span>Hot B2B Prospects</span>
+                <strong id="maps-kpi-hot">2</strong>
+                <small>Opportunity Score &ge; 60 / 100</small>
+              </div>
+              <div class="saas-kpi">
+                <span>Unclaimed GBPs</span>
+                <strong id="maps-kpi-unclaimed">2</strong>
+                <small>Immediate Claim &amp; Velocity Targets</small>
+              </div>
+              <div class="saas-kpi">
+                <span>Spam Suspects Flagged</span>
+                <strong id="maps-kpi-spam">1</strong>
+                <small>Title Stuffing / Shared Address</small>
+              </div>
+            </section>
+
+            <div class="saas-row-2 u-align-start u-mb-md">
+              <!-- 7x7 Texas Geo-Grid Planner -->
+              <article class="saas-card">
+                <div class="u-flex-between u-mb-xs">
+                  <h2 class="u-m0">7&times;7 Texas Corridor Grid Planner</h2>
+                  <span class="saas-tag">POST /api/saas/maps-intel</span>
+                </div>
+                <p class="muted" style="margin-bottom:0.8rem">Generate coordinate cells, corridor queries, and local worker commands—or run an instant Gemini/OpenRouter Top-3 Competitor Gap Teardown.</p>
+                <form id="maps-grid-form" class="saas-form">
+                  <div class="saas-row-2">
+                    <div class="saas-field">
+                      <label for="maps-metro">Texas Metro *</label>
+                      <select id="maps-metro">
+                        <option value="Houston">Houston</option>
+                        <option value="Dallas">Dallas</option>
+                        <option value="Fort Worth">Fort Worth</option>
+                        <option value="Arlington / DFW">Arlington / DFW</option>
+                        <option value="Austin">Austin</option>
+                        <option value="San Antonio">San Antonio</option>
+                        <option value="Plano / Frisco">Plano / Frisco</option>
+                        <option value="The Woodlands / Katy">The Woodlands / Katy</option>
+                      </select>
+                    </div>
+                    <div class="saas-field">
+                      <label for="maps-vertical">B2B Vertical *</label>
+                      <input type="text" id="maps-vertical" value="Commercial HVAC & Mechanical" required>
+                    </div>
+                  </div>
+                  <div class="saas-row-2">
+                    <div class="saas-field">
+                      <label for="maps-grid-size">Geo-Grid Resolution</label>
+                      <select id="maps-grid-size">
+                        <option value="3">3&times;3 Quick Sample (9 cells)</option>
+                        <option value="5" selected>5&times;5 Metro Corridor (25 cells)</option>
+                        <option value="7">7&times;7 Full Map Pack Grid (49 cells)</option>
+                      </select>
+                    </div>
+                    <div class="saas-field">
+                      <label for="maps-radius">Bounding Radius (km)</label>
+                      <input type="number" id="maps-radius" min="2" max="50" value="16">
+                    </div>
+                  </div>
+                  <div class="u-row-gap">
+                    <button type="submit" class="saas-btn" id="maps-grid-submit">Generate Grid &amp; Worker Blueprint &rarr;</button>
+                    <button type="button" class="saas-mini-btn saas-mini-btn--red" id="maps-gap-btn" style="padding:0.62rem 0.95rem">AI Top-3 Competitor Teardown</button>
+                  </div>
+                </form>
+                <div id="maps-grid-output" class="saas-output" aria-live="polite"></div>
+              </article>
+
+              <!-- CSV / JSON Harvester Export Importer -->
+              <article class="saas-card">
+                <div class="u-flex-between u-mb-xs">
+                  <h2 class="u-m0">Ingest Maps CSV / JSON Export</h2>
+                  <span class="saas-tag saas-tag--ok">Vector Brain Sync</span>
+                </div>
+                <p class="muted" style="margin-bottom:0.8rem">Upload or paste a Google Maps CSV/JSON export to deduplicate listings, score B2B prospects, detect competitor spam, and index into <code>agency-maps-intel</code>.</p>
+                <div id="maps-ingest-error" class="saas-alert" role="alert" style="display:none;margin-bottom:0.75rem"></div>
+                <form id="maps-ingest-form" class="saas-form">
+                  <div class="saas-row-2">
+                    <div class="saas-field">
+                      <label for="maps-file-input">Upload CSV / JSON File (Optional)</label>
+                      <input type="file" id="maps-file-input" accept=".csv,.json,.ndjson,.txt">
+                    </div>
+                    <div class="saas-field">
+                      <label for="maps-tenant-client">Target Client Namespace (Optional)</label>
+                      <input type="text" id="maps-tenant-client" placeholder="Blank = agency-maps-intel">
+                    </div>
+                  </div>
+                  <div class="saas-field">
+                    <label for="maps-raw-input">Or Paste CSV / JSON Listings</label>
+                    <textarea id="maps-raw-input" rows="4" style="font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:0.76rem" placeholder="title,category,rating,review_count,phone,website,address,claimed&#10;Alamo Commercial HVAC,HVAC contractor,4.1,14,(210) 555-0192,,1200 Broadway San Antonio TX,false"></textarea>
+                  </div>
+                  <button type="submit" class="saas-btn" id="maps-ingest-submit">Score Leads, Flag Spam &amp; Sync to Brain &rarr;</button>
+                </form>
+                <div id="maps-ingest-status" class="saas-output" aria-live="polite"></div>
+              </article>
+            </div>
+
+            <!-- Scored Texas B2B Leads & Competitor Table -->
+            <article class="exec-card exec-orders-card">
+              <div class="exec-orders-head">
+                <div>
+                  <h2 class="exec-card-title">Scored Texas B2B Prospects &amp; Map Pack Competitors</h2>
+                  <p class="exec-orders-sub" id="maps-table-summary">Showing 4 scored listings</p>
+                </div>
+                <div class="exec-status-filters" id="maps-filter-chips" role="group" aria-label="Filter harvested listings">
+                  <button type="button" class="exec-filter-chip is-active" data-maps-filter="all">All</button>
+                  <button type="button" class="exec-filter-chip" data-maps-filter="hot">Hot Prospects</button>
+                  <button type="button" class="exec-filter-chip" data-maps-filter="unclaimed">Unclaimed GBPs</button>
+                  <button type="button" class="exec-filter-chip" data-maps-filter="weak">Rating &lt; 4.3&#9733;</button>
+                  <button type="button" class="exec-filter-chip" data-maps-filter="spam">Spam Suspects</button>
+                </div>
+              </div>
+              <div class="exec-table-wrap">
+                <table class="exec-orders-table">
+                  <thead>
+                    <tr>
+                      <th>Business &amp; Contact</th>
+                      <th>Category</th>
+                      <th>Rating &amp; Reviews</th>
+                      <th>Opportunity &amp; Gaps</th>
+                      <th class="is-right">1-Click Growth Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="maps-leads-body"></tbody>
+                </table>
+              </div>
+            </article>
+          </section>
+
+          <!-- TAB 3.7: TSBR DOCUMENT INTELLIGENCE & OCR ENGINE -->
+          <section class="saas-tab-panel" id="tab-doc-intel" role="tabpanel">
+            <div class="exec-page-head">
+              <div>
+                <h1 class="exec-page-title">Document Intelligence &amp; OCR</h1>
+                <p class="exec-page-sub">Parse client/competitor PDFs, capability statements, invoices, screenshots, storefront signage, and GBP verification packets into structured Markdown, tables, and verified Texas B2B NAP synced to TSBR Vector Brain.</p>
+              </div>
+              <div class="u-row-gap">
+                <button type="button" class="saas-mini-btn" id="doc-load-sample-btn">Load Sample TX Packet</button>
+                <button type="button" class="saas-mini-btn" id="doc-download-csv-btn">Download Tables .csv</button>
+                <button type="button" class="saas-mini-btn" id="doc-download-word-btn">Export Word (.doc)</button>
+                <button type="button" class="saas-mini-btn saas-mini-btn--red" id="doc-download-md-btn">Download .md</button>
+              </div>
+            </div>
+
+            <section class="saas-grid-4 u-mb-md" aria-label="Document Intelligence KPIs">
+              <div class="saas-kpi">
+                <span>GBP Packet Readiness</span>
+                <strong id="doc-kpi-score">100 / 100</strong>
+                <small id="doc-kpi-tier">Reinstatement-Ready NAP</small>
+              </div>
+              <div class="saas-kpi">
+                <span>Detected Texas Metro</span>
+                <strong id="doc-kpi-metro" style="font-size:1.25rem;margin-top:0.45rem">Houston</strong>
+                <small>Auto-matched TX Corridor</small>
+              </div>
+              <div class="saas-kpi">
+                <span>Tables &amp; Headings</span>
+                <strong id="doc-kpi-struct">1 / 3</strong>
+                <small>Structured Tables / Sections</small>
+              </div>
+              <div class="saas-kpi">
+                <span>Vector Brain Sync</span>
+                <strong id="doc-kpi-brain" style="font-size:1.15rem;margin-top:0.45rem">agency-docs-intel</strong>
+                <small id="doc-kpi-provider">Multimodal Vision + NAP Rules</small>
+              </div>
+            </section>
+
+            <div class="saas-row-2 u-align-start u-mb-md">
+              <!-- Left Card: Upload / Drop Document or Image -->
+              <article class="saas-card">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:0.6rem;flex-wrap:wrap;margin-bottom:0.5rem">
+                  <h2 class="u-m0">Parse Document, Image, or Screenshot</h2>
+                  <span class="saas-tag">POST /api/saas/doc-intel</span>
+                </div>
+                <div class="saas-login-tabs" id="doc-mode-tabs" role="tablist" aria-label="Document Parsing Mode" style="margin-bottom:0.9rem;flex-wrap:wrap">
+                  <button type="button" class="is-active" data-doc-mode="doc-parse" role="tab" aria-selected="true">Doc Parse (MD + Tables)</button>
+                  <button type="button" data-doc-mode="ocr-text" role="tab" aria-selected="false">Screenshot / Signage OCR</button>
+                  <button type="button" data-doc-mode="nap-extract" role="tab" aria-selected="false">GBP NAP &amp; Seal Audit</button>
+                  <button type="button" data-doc-mode="table-extract" role="tab" aria-selected="false">Table Extractor (CSV)</button>
+                </div>
+                <div id="doc-error" class="saas-alert" role="alert" style="display:none;margin-bottom:0.75rem"></div>
+                <form id="doc-intel-form" class="saas-form">
+                  <input type="hidden" id="doc-mode-input" value="doc-parse">
+                  <div id="doc-dropzone" tabindex="0" role="button" aria-label="Drop PDF, image, screenshot, or text file here or click to browse" style="border:1.5px dashed rgba(225,29,46,0.45);border-radius:12px;padding:1rem;text-align:center;background:rgba(225,29,46,0.04);cursor:pointer;margin-bottom:0.75rem;transition:border-color 0.2s,background 0.2s">
+                    <p style="margin:0 0 0.35rem;font-weight:700;color:#fff;font-size:0.88rem">Drop PDF, Screenshot, Signage Photo, or Text File Here</p>
+                    <p class="muted" style="margin:0 0 0.55rem;font-size:0.76rem">Supports PNG, JPG, WEBP, PDF, TXT, MD, CSV, HTML &middot; Plus DOCX/XLSX/PPTX via TSBR CLI</p>
+                    <input type="file" id="doc-file-input" accept=".pdf,.png,.jpg,.jpeg,.webp,.txt,.md,.csv,.html" style="max-width:100%">
+                    <div id="doc-file-preview-wrap" style="display:none;margin-top:0.65rem;align-items:center;justify-content:center;gap:0.75rem;flex-wrap:wrap">
+                      <img id="doc-preview-img" alt="Uploaded document preview" style="display:none;max-height:72px;border-radius:8px;border:1px solid rgba(255,255,255,0.14)">
+                      <span class="saas-tag saas-tag--ok" id="doc-file-badge"></span>
+                    </div>
+                  </div>
+                  <div class="saas-row-2">
+                    <div class="saas-field">
+                      <label for="doc-compare-client">Audit NAP Drift Against Active Client (Optional)</label>
+                      <select id="doc-compare-client">
+                        <option value="">No Drift Comparison (Standalone Extract)</option>
+                      </select>
+                    </div>
+                    <div class="saas-field">
+                      <label for="doc-tenant-client">Target Client Namespace (Optional)</label>
+                      <input type="text" id="doc-tenant-client" placeholder="Blank = agency-docs-intel">
+                    </div>
+                  </div>
+                  <div class="saas-row-2">
+                    <div class="saas-field">
+                      <label for="doc-url-input">Or Public HTTPS Document URL (Optional)</label>
+                      <input type="url" id="doc-url-input" placeholder="https://client-site.com/capability-statement.pdf">
+                    </div>
+                    <div class="saas-field">
+                      <label for="doc-metro-select">Fallback Texas Metro</label>
+                      <select id="doc-metro-select">
+                        <option value="">Auto-Detect from Document</option>
+                        <option value="Houston">Houston</option>
+                        <option value="Dallas">Dallas</option>
+                        <option value="Fort Worth">Fort Worth</option>
+                        <option value="Arlington / DFW">Arlington / DFW</option>
+                        <option value="Austin">Austin</option>
+                        <option value="San Antonio">San Antonio</option>
+                        <option value="Plano / Frisco">Plano / Frisco</option>
+                        <option value="The Woodlands / Katy">The Woodlands / Katy</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="saas-field">
+                    <label for="doc-raw-text">Or Paste Document Text / OCR Draft</label>
+                    <textarea id="doc-raw-text" rows="5" style="font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:0.76rem" placeholder="Paste raw PDF text, utility bill info, proposal copy, or leave blank to parse uploaded file / sample packet..."></textarea>
+                  </div>
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;flex-wrap:wrap">
+                    <label style="display:inline-flex;align-items:center;gap:0.45rem;font-size:0.82rem;color:#d4d4df;cursor:pointer">
+                      <input type="checkbox" id="doc-sync-brain" checked>
+                      <span>Sync structured extract to TSBR Vector Brain</span>
+                    </label>
+                    <button type="submit" class="saas-btn" id="doc-submit-btn">Parse, Extract NAP &amp; Sync to Brain &rarr;</button>
+                  </div>
+                </form>
+              </article>
+
+              <!-- Right Card: Structured Output, NAP Card & 1-Click Handoffs -->
+              <article class="saas-card">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:0.6rem;flex-wrap:wrap;margin-bottom:0.55rem">
+                  <h2 class="u-m0">Extracted Intelligence &amp; 1-Click Actions</h2>
+                  <button type="button" class="saas-copy-btn" data-copy-target="doc-output-code" id="doc-copy-btn">Copy Output</button>
+                </div>
+
+                <!-- Extracted NAP Summary Strip -->
+                <div id="doc-nap-card" class="saas-deliverable-card" style="margin-bottom:0.75rem"></div>
+
+                <!-- Client NAP Drift Audit Strip (Visible when comparing against an active client) -->
+                <div id="doc-drift-box" class="saas-deliverable-card" style="display:none;margin-bottom:0.75rem"></div>
+
+                <!-- 1-Click TSBR Growth OS Handoffs -->
+                <div style="display:flex;gap:0.45rem;flex-wrap:wrap;margin-bottom:0.85rem">
+                  <button type="button" class="saas-mini-btn saas-mini-btn--red" id="doc-handoff-provision">Provision Client &rarr;</button>
+                  <button type="button" class="saas-mini-btn" id="doc-handoff-audit">Launch 15-Point Audit (/app/) &rarr;</button>
+                  <button type="button" class="saas-mini-btn" id="doc-handoff-studio">Send to AI Creative Studio &rarr;</button>
+                </div>
+
+                <!-- Output View Tabs -->
+                <div class="saas-login-tabs" id="doc-view-tabs" role="tablist" aria-label="Document Output Format" style="margin-bottom:0.65rem;flex-wrap:wrap">
+                  <button type="button" class="is-active" data-doc-view="markdown" role="tab" aria-selected="true">Structured Markdown</button>
+                  <button type="button" data-doc-view="tables" role="tab" aria-selected="false">Tables &amp; CSV</button>
+                  <button type="button" data-doc-view="nap" role="tab" aria-selected="false">NAP &amp; Drift Audit</button>
+                  <button type="button" data-doc-view="json" role="tab" aria-selected="false">Full JSON</button>
+                </div>
+                <pre class="saas-code" id="doc-output-code" style="max-height:320px;overflow:auto;white-space:pre-wrap"></pre>
+                <div id="doc-history-wrap" style="margin-top:0.85rem;display:none">
+                  <p class="muted" style="font-size:0.74rem;margin:0 0 0.4rem;text-transform:uppercase;letter-spacing:0.06em">Session Parsed Documents Queue</p>
+                  <div id="doc-history-list" style="display:flex;gap:0.35rem;flex-wrap:wrap"></div>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- TAB 4: INTELLIGENTLY EMBEDDED LIVE TSBR GROWTH OS (/app/) -->
+          <section class="saas-tab-panel" id="tab-growth-os" role="tabpanel">
+            <div class="exec-page-head">
+              <div>
+                <h1 class="exec-page-title">TSBR Growth OS Workspace</h1>
+                <p class="exec-page-sub">Live embedded <code>/app/</code> operating cockpit with client subscription context synced automatically.</p>
+              </div>
+            </div>
+            <div class="saas-embed-shell">
+              <div class="saas-embed-bar">
+                <div style="display:flex;align-items:center;gap:0.65rem;flex-wrap:wrap">
+                  <span class="saas-live-dot" style="font-size:0.72rem;font-weight:700;letter-spacing:0.06em">LIVE WORKSPACE</span>
+                  <span class="saas-embed-url-pill" id="admin-embed-url"></span>
+                  <span class="saas-tag" id="admin-embed-client-pill">All Agency Workspace</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:0.6rem;flex-wrap:wrap">
+                  <div class="saas-embed-mods" id="admin-embed-mods" role="group" aria-label="Growth OS Modules">
+                    <button type="button" class="is-active" data-embed-page="index.html">Dashboard</button>
+                    <button type="button" data-embed-page="audit.html">15-Point Audit</button>
+                    <button type="button" data-embed-page="planner.html">90-Day Planner</button>
+                    <button type="button" data-embed-page="teams.html">Agent Squads</button>
+                    <button type="button" data-embed-page="debugger.html">Drop Debugger</button>
+                    <button type="button" data-embed-page="billing.html">Billing</button>
+                  </div>
+                  <a href="index.html" target="_blank" rel="noopener" class="saas-mini-btn" id="admin-embed-fullscreen">Open Fullscreen &#8599;</a>
+                </div>
+              </div>
+              <iframe id="admin-growth-os-frame" class="saas-embed-frame" src="index.html?embed=1" title="TSBR Growth OS Live Workspace (/app/)"></iframe>
+            </div>
+          </section>
+
+          <!-- TAB 5: ANTIGRAVITY CLI (agy), TSBR CLI & AUTOMATION WEBHOOKS HUB -->
+          <section class="saas-tab-panel" id="tab-integrations" role="tabpanel">
+            <div class="exec-page-head">
+              <div>
+                <h1 class="exec-page-title">Antigravity CLI &amp; Automations</h1>
+                <p class="exec-page-sub">Connect TSBR Growth OS via official Antigravity CLI (<code>agy</code>), TSBR CLI (<code>tsbr.mjs</code>), OpenAPI 3.1, signed webhooks, and 16 social platforms.</p>
+              </div>
+              <div class="u-row-gap">
+                <a href="../llms.txt" target="_blank" rel="noopener" class="saas-mini-btn">llms.txt &#8599;</a>
+                <a href="../llms-full.txt" target="_blank" rel="noopener" class="saas-mini-btn">llms-full.txt &#8599;</a>
+                <a href="https://tsbr-enterprises.pages.dev/api/openapi.json" target="_blank" rel="noopener" class="saas-mini-btn">openapi.json &#8599;</a>
+                <a href="../.well-known/ai-plugin.json" target="_blank" rel="noopener" class="saas-mini-btn">ai-plugin.json &#8599;</a>
+                <button type="button" class="saas-mini-btn saas-mini-btn--red" id="int-refresh-btn">Refresh Live Status</button>
+              </div>
+            </div>
+
+            <section class="saas-grid-4 u-mb-md" aria-label="Integration Connectors Status">
+              <div class="saas-kpi">
+                <span>Antigravity &amp; TSBR CLI</span>
+                <strong id="int-kpi-cli">20 Commands</strong>
+                <small id="int-kpi-cli-sub">/api/saas/cli-exec &middot; agy + tsbr.mjs</small>
+              </div>
+              <div class="saas-kpi">
+                <span>OpenAPI 3.1 &amp; Discovery</span>
+                <strong id="int-kpi-openapi">Live 3.1</strong>
+                <small>/api/openapi.json &middot; llms.txt Ready</small>
+              </div>
+              <div class="saas-kpi">
+                <span>Universal LLM Router</span>
+                <strong id="int-kpi-llm" style="font-size:1.25rem;margin-top:0.45rem">Gemini Live</strong>
+                <small id="int-kpi-llm-sub">Antigravity CLI Primary + API Fallback</small>
+              </div>
+              <div class="saas-kpi">
+                <span>Automation Webhooks</span>
+                <strong id="int-kpi-wh">HMAC-SHA256</strong>
+                <small id="int-kpi-wh-sub">12 Events &middot; 8 Inbound Workflows</small>
+              </div>
+            </section>
+
+            <!-- Universal Client Configuration Snippets -->
+            <article class="saas-card u-mb-md">
+              <div class="u-flex-between u-mb-sm">
+                <div>
+                  <h2 style="margin:0 0 0.2rem">Connect Antigravity CLI, Terminals, Agents &amp; Automations</h2>
+                  <p class="muted u-m0">Copy ready-to-run Antigravity CLI (<code>agy</code>), TSBR CLI, OpenAPI Action, and Webhook configurations pre-bound to this deployment.</p>
+                </div>
+                <button type="button" class="saas-copy-btn" data-copy-target="int-config-code" id="int-copy-config-btn">Copy Config</button>
+              </div>
+              <div class="saas-login-tabs" id="int-config-tabs" role="tablist" aria-label="Integration Platform Config">
+                <button type="button" class="is-active" data-int-cfg="antigravity" role="tab" aria-selected="true">Antigravity CLI (agy)</button>
+                <button type="button" data-int-cfg="claude" role="tab" aria-selected="false">Claude / Cursor / Windsurf CLI</button>
+                <button type="button" data-int-cfg="openai" role="tab" aria-selected="false">ChatGPT / OpenAI Actions</button>
+                <button type="button" data-int-cfg="automation" role="tab" aria-selected="false">n8n / Zapier / Make</button>
+                <button type="button" data-int-cfg="cli" role="tab" aria-selected="false">TSBR CLI Commands</button>
+              </div>
+              <pre class="saas-code u-code-scroll" id="int-config-code"></pre>
+            </article>
+
+            <div class="saas-row-2 u-align-start u-mb-md">
+              <!-- Live Interactive Antigravity & TSBR CLI Command Runner -->
+              <article class="saas-card">
+                <div class="u-flex-between u-mb-xs">
+                  <h2 class="u-m0">Live Antigravity &amp; TSBR CLI Runner</h2>
+                  <span class="saas-tag">POST /api/saas/cli-exec</span>
+                </div>
+                <p class="muted u-mb-sm">Execute any of the 20 TSBR Growth OS CLI commands live in JSON (exact parity with <code>.\scripts\tsbr.ps1</code> &amp; <code>agy</code> terminal workflows).</p>
+                <form id="int-cli-form" class="saas-form">
+                  <div class="saas-field">
+                    <label for="int-cli-cmd">Select CLI Command</label>
+                    <select id="int-cli-cmd">
+                      <option value="search">tsbr search — Semantic Knowledge Search</option>
+                      <option value="ask">tsbr ask — Ask US AI Strategist</option>
+                      <option value="audit">tsbr audit — 15-Point Texas SEO Audit</option>
+                      <option value="plan">tsbr plan — 90-Day Velocity Plan</option>
+                      <option value="debug">tsbr debug — 4-Phase Ranking Drop Debugger</option>
+                      <option value="squad">tsbr squad — Multi-Agent Squad Run</option>
+                      <option value="subs">tsbr subs — List/Manage Subscriptions</option>
+                      <option value="billing">tsbr billing — List/Create Client Invoices</option>
+                      <option value="service">tsbr service — Execute Active TSBR Service</option>
+                      <option value="webhook">tsbr webhook — Test/Dispatch Signed Webhook</option>
+                      <option value="studio-infographic">tsbr studio infographic — Notebook Infographic Maker</option>
+                      <option value="studio-audio">tsbr studio audio — Notebook Audio Overview (Gemini TTS)</option>
+                      <option value="studio-media">tsbr studio image/video — Nano Banana / fal.ai Media</option>
+                      <option value="social">tsbr social — List/Connect 16 Social Platforms</option>
+                      <option value="social-publish">tsbr social publish — AI-Adapt &amp; Publish Across 16 Channels</option>
+                      <option value="maps">tsbr maps — Map Pack Harvester, 7x7 Grid &amp; Lead Scorer</option>
+                      <option value="doc">tsbr doc — Document Intelligence, OCR &amp; NAP Extractor</option>
+                      <option value="catalog">tsbr catalog — Query Plans, Services, Agents &amp; Grid Catalogs</option>
+                    </select>
+                  </div>
+                  <div class="saas-field">
+                    <label for="int-cli-args">JSON Command Arguments</label>
+                    <textarea id="int-cli-args" rows="5" class="u-mono-xs"></textarea>
+                  </div>
+                  <button type="submit" class="saas-btn" id="int-cli-run-btn">Execute CLI Command &rarr;</button>
+                </form>
+                <div id="int-cli-output" class="saas-output" aria-live="polite"></div>
+              </article>
+
+              <!-- Outbound & Inbound Automation Webhooks Manager -->
+              <article class="saas-card">
+                <div class="u-flex-between u-mb-xs">
+                  <h2 class="u-m0">Automation Webhooks Bus</h2>
+                  <span class="saas-tag">POST /api/saas/webhooks</span>
+                </div>
+                <p class="muted u-mb-sm">Register outbound HMAC-SHA256 webhooks for n8n, Zapier, Make, Slack, or HubSpot, or fire a signed test event.</p>
+                <div id="int-wh-error" class="saas-alert" role="alert" style="display:none;margin-bottom:0.75rem"></div>
+                <form id="int-wh-form" class="saas-form">
+                  <div class="saas-row-2">
+                    <div class="saas-field">
+                      <label for="int-wh-name">Webhook Label *</label>
+                      <input type="text" id="int-wh-name" required placeholder="e.g., n8n Texas Lead Router" value="n8n Agency Ops Router">
+                    </div>
+                    <div class="saas-field">
+                      <label for="int-wh-provider">Automation Platform</label>
+                      <select id="int-wh-provider">
+                        <option value="n8n">n8n</option>
+                        <option value="zapier">Zapier</option>
+                        <option value="make">Make.com</option>
+                        <option value="slack">Slack</option>
+                        <option value="gohighlevel">GoHighLevel / HubSpot</option>
+                        <option value="custom">Custom HTTPS Endpoint</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="saas-field">
+                    <label for="int-wh-url">Target HTTPS Webhook URL</label>
+                    <input type="url" id="int-wh-url" placeholder="https://hooks.example.com/tsbr-events">
+                  </div>
+                  <div class="saas-field">
+                    <label for="int-wh-event">Test Event Type</label>
+                    <select id="int-wh-event">
+                      <option value="subscription.created">subscription.created</option>
+                      <option value="invoice.paid">invoice.paid</option>
+                      <option value="invoice.created">invoice.created</option>
+                      <option value="audit.completed">audit.completed</option>
+                      <option value="service.executed">service.executed</option>
+                      <option value="lead.captured">lead.captured</option>
+                      <option value="ranking.alert">ranking.alert</option>
+                    </select>
+                  </div>
+                  <div class="u-row-gap">
+                    <button type="submit" class="saas-btn" id="int-wh-register-btn">Register Webhook &rarr;</button>
+                    <button type="button" class="saas-mini-btn saas-mini-btn--red" id="int-wh-test-btn" style="padding:0.65rem 1rem">Test Signed HMAC Event</button>
+                  </div>
+                </form>
+                <div id="int-wh-output" class="saas-output" role="status" aria-live="polite"></div>
+              </article>
+            </div>
+
+            <!-- 16-PLATFORM SOCIAL CONNECT HUB -->
+            <article class="saas-card u-mb-md" id="social-connect-hub">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap;margin-bottom:0.65rem">
+                <div>
+                  <h2 style="margin:0 0 0.2rem">Social Connect Hub — All 16 Social Platforms</h2>
+                  <p class="muted u-m0">Connect Facebook Business Page, Facebook Pages, Instagram, Twitter/X, YouTube, Pinterest, Snapchat, TikTok, Tumblr, Twitch, Flickr, Medium, LinkedIn, LinkedIn Company Page, Reddit &amp; Quora via Direct API or Signed Webhook Bridges.</p>
+                </div>
+                <span class="saas-tag saas-tag--ok" id="social-connected-count">4 / 16 Connected</span>
+              </div>
+
+              <div class="exec-status-filters" id="social-cat-filters" role="group" aria-label="Filter social platforms by category" style="margin-bottom:1rem">
+                <button type="button" class="exec-filter-chip is-active" data-social-cat="all">All <span>16</span></button>
+                <button type="button" class="exec-filter-chip" data-social-cat="meta-visual">Meta &amp; Visual <span>5</span></button>
+                <button type="button" class="exec-filter-chip" data-social-cat="b2b-search">B2B &amp; Search <span>3</span></button>
+                <button type="button" class="exec-filter-chip" data-social-cat="video-stream">Video &amp; Stream <span>4</span></button>
+                <button type="button" class="exec-filter-chip" data-social-cat="community-editorial">Community &amp; Editorial <span>4</span></button>
+              </div>
+
+              <div class="social-connect-grid" id="social-connect-grid"></div>
+            </article>
+
+            <div class="saas-row-2" style="align-items:start">
+              <!-- Connect / Configure Platform Form -->
+              <article class="saas-card">
+                <div class="u-flex-between u-mb-xs">
+                  <h2 class="u-m0">Connect Social Platform</h2>
+                  <span class="saas-tag">POST /api/saas/social-connect</span>
+                </div>
+                <p class="muted" style="margin-bottom:0.8rem">Link a public profile URL, Page/Channel/URN ID, Direct OAuth Token, or an n8n/Make/Zapier Webhook Bridge for any of the 16 platforms.</p>
+                <div id="social-conn-error" class="saas-alert" role="alert" style="display:none;margin-bottom:0.75rem"></div>
+                <form id="social-connect-form" class="saas-form">
+                  <div class="saas-field">
+                    <label for="social-channel-select">Social Platform *</label>
+                    <select id="social-channel-select" required></select>
+                  </div>
+                  <div class="saas-row-2">
+                    <div class="saas-field">
+                      <label for="social-handle-url">Profile / Page / Channel URL</label>
+                      <input type="url" id="social-handle-url" placeholder="https://linkedin.com/company/...">
+                    </div>
+                    <div class="saas-field">
+                      <label for="social-account-id" id="social-account-id-label">Account / Page / Channel ID</label>
+                      <input type="text" id="social-account-id" placeholder="Page ID, URN, @handle, Board, or Subreddit">
+                    </div>
+                  </div>
+                  <div class="saas-row-2">
+                    <div class="saas-field">
+                      <label for="social-webhook-url">Automation Webhook Bridge URL (n8n / Make / Zapier)</label>
+                      <input type="url" id="social-webhook-url" placeholder="https://hooks.example.com/social-bridge">
+                    </div>
+                    <div class="saas-field">
+                      <label for="social-api-token">Direct API / OAuth Token (Optional)</label>
+                      <input type="password" id="social-api-token" placeholder="Masked on save; never exposed raw" autocomplete="off">
+                    </div>
+                  </div>
+                  <div class="u-row-gap">
+                    <button type="submit" class="saas-btn" id="social-connect-submit">Save &amp; Connect Platform &rarr;</button>
+                    <button type="button" class="saas-mini-btn" id="social-disconnect-btn" style="padding:0.62rem 0.95rem">Disconnect</button>
+                  </div>
+                </form>
+                <div id="social-conn-output" class="saas-output" aria-live="polite"></div>
+              </article>
+
+              <!-- 16-Channel Multi-Platform Social Publisher -->
+              <article class="saas-card">
+                <div class="u-flex-between u-mb-xs">
+                  <h2 class="u-m0">Multi-Channel Social Publisher</h2>
+                  <div style="display:flex;gap:0.4rem;flex-wrap:wrap">
+                    <button type="button" class="saas-mini-btn" id="social-select-all-btn">Select All 16</button>
+                    <button type="button" class="saas-mini-btn" id="social-select-conn-btn">Connected Only</button>
+                  </div>
+                </div>
+                <p class="muted" style="margin-bottom:0.75rem">Auto-format copy for every selected network (respecting X 280-char, LinkedIn B2B, Medium canonical, Reddit/Quora tone) and preview or dispatch signed payloads.</p>
+                <div id="social-pub-error" class="saas-alert" role="alert" style="display:none;margin-bottom:0.75rem"></div>
+                <form id="social-publish-form" class="saas-form">
+                  <div class="saas-field">
+                    <label>Target Social Channels</label>
+                    <div class="saas-checks" id="social-publish-targets" style="max-height:145px;overflow-y:auto"></div>
+                  </div>
+                  <div class="saas-row-2">
+                    <div class="saas-field">
+                      <label for="social-pub-biz">Client / Brand Name</label>
+                      <input type="text" id="social-pub-biz" value="TSBR Enterprises">
+                    </div>
+                    <div class="saas-field">
+                      <label for="social-pub-metro">Texas Metro</label>
+                      <input type="text" id="social-pub-metro" value="Houston">
+                    </div>
+                  </div>
+                  <div class="saas-field">
+                    <label for="social-pub-msg">Master Post Message / Campaign Announcement *</label>
+                    <textarea id="social-pub-msg" rows="3" required>TSBR Enterprises helps Texas B2B contractors and industrial firms lock Top-3 Google Map Pack rankings and Google AI Overview citations in 90 days.</textarea>
+                  </div>
+                  <div class="saas-row-2">
+                    <div class="saas-field">
+                      <label for="social-pub-link">Campaign Link URL (Optional)</label>
+                      <input type="url" id="social-pub-link" value="https://tsbr-enterprises.pages.dev/contact.html">
+                    </div>
+                    <div class="saas-field" style="justify-content:flex-end">
+                      <label style="display:inline-flex;align-items:center;gap:0.45rem;cursor:pointer;color:#ececf4;margin-top:1.45rem">
+                        <input type="checkbox" id="social-pub-ai" style="accent-color:var(--saas-red)">
+                        <span>AI Polish Hook (Gemini / OpenRouter)</span>
+                      </label>
+                    </div>
+                  </div>
+                  <div class="u-row-gap">
+                    <button type="submit" class="saas-btn" id="social-pub-preview-btn">Preview Adapted Posts (Dry-Run) &rarr;</button>
+                    <button type="button" class="saas-mini-btn saas-mini-btn--red" id="social-pub-live-btn" style="padding:0.62rem 1rem">Dispatch Live Bridges</button>
+                  </div>
+                </form>
+                <div id="social-pub-output" class="saas-output" aria-live="polite"></div>
+              </article>
+            </div>
+          </section>
+
+          <!-- TAB 9: LIVE AUDIT TRAIL & WEBHOOK DELIVERY LOGS (D1) -->
+          <section class="saas-tab-panel" id="tab-audit-logs" role="tabpanel" aria-label="Audit Trail &amp; Delivery Logs">
+            <div class="exec-page-head">
+              <div>
+                <h1 class="exec-page-title">Audit Trail &amp; Delivery Logs</h1>
+                <p class="exec-page-sub">Cloudflare D1 ACID observability for agency logins, subscription changes, Stripe webhook settlements, and outbound webhook deliveries.</p>
+              </div>
+              <div class="u-row-gap">
+                <select id="audit-logs-filter" class="u-select-compact" aria-label="Filter audit events by type">
+                  <option value="">All Event Types</option>
+                </select>
+                <button type="button" class="saas-mini-btn" id="audit-logs-csv-btn">Export CSV</button>
+                <button type="button" class="saas-mini-btn saas-mini-btn--red" id="audit-logs-refresh-btn">Refresh D1 Logs</button>
+              </div>
+            </div>
+
+            <section class="saas-grid-4 u-mb-md" aria-label="Audit Telemetry Summary">
+              <div class="saas-kpi">
+                <span>Logged Events</span>
+                <strong id="audit-kpi-total">0</strong>
+                <small>Recent D1 audit stream</small>
+              </div>
+              <div class="saas-kpi">
+                <span>Errors / Blocked</span>
+                <strong id="audit-kpi-errors">0</strong>
+                <small>401 / 429 / failed deliveries</small>
+              </div>
+              <div class="saas-kpi">
+                <span>ACID Storage Engine</span>
+                <strong id="audit-kpi-db">D1 Live</strong>
+                <small>Cloudflare D1 (TSBR_DB)</small>
+              </div>
+              <div class="saas-kpi">
+                <span>Event Categories</span>
+                <strong id="audit-kpi-types">0</strong>
+                <small>Auth, Billing, Webhooks, Social</small>
+              </div>
+            </section>
+
+            <article class="saas-card">
+              <div class="u-flex-between u-mb-sm">
+                <div>
+                  <h2 class="u-m0">Live Agency Audit Stream</h2>
+                  <p class="muted u-m0" id="audit-logs-status">Streaming live from <code>GET /api/saas/audit-logs</code>.</p>
+                </div>
+                <span class="saas-tag saas-tag--ok">ACID · IMMUTABLE LOG</span>
+              </div>
+              <div class="u-table-wrap">
+                <table class="saas-table">
+                  <thead>
+                    <tr>
+                      <th>Timestamp</th>
+                      <th>Event</th>
+                      <th>Actor</th>
+                      <th>Status</th>
+                      <th>Summary</th>
+                      <th>Target / Replay</th>
+                    </tr>
+                  </thead>
+                  <tbody id="audit-logs-body">
+                    <tr><td colspan="6" class="muted">Loading audit telemetry...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <!-- Screen-reader live region for range/sort/filter updates -->
+    <div id="exec-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+  </div>
+
+  <!-- ADMIN FULL SUBSCRIPTION CONTROL MODAL -->
+  <div class="saas-modal-backdrop" id="admin-edit-modal" role="dialog" aria-modal="true" aria-label="Manage Client Subscription">
+    <div class="saas-modal u-modal-wide">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.75rem">
+        <h3 class="u-m0" id="edit-modal-title">Manage Client Subscription</h3>
+        <button type="button" class="saas-mini-btn" id="edit-modal-close">&times; Close</button>
+      </div>
+      <div id="edit-modal-error" class="saas-alert" role="alert" style="display:none;margin-bottom:0.75rem"></div>
+      <form id="admin-edit-form" class="saas-form">
+        <input type="hidden" id="edit-sub-id">
+        <div class="saas-row-2">
+          <div class="saas-field">
+            <label for="edit-sub-plan">Subscription Tier</label>
+            <select id="edit-sub-plan">
+              <option value="starter-audit">Starter Audit — 15-Point Audit ($0)</option>
+              <option value="local-velocity">Single Metro — Local Velocity ($795/mo)</option>
+              <option value="multi-metro-growth">Most Popular — Multi-Metro Growth ($1,495/mo)</option>
+              <option value="enterprise-texas">Statewide — Enterprise Texas (Custom)</option>
+            </select>
+          </div>
+          <div class="saas-field">
+            <label for="edit-sub-billing">Billing Interval</label>
+            <select id="edit-sub-billing">
+              <option value="monthly">Monthly</option>
+              <option value="yearly">Annual (Save 20%)</option>
+              <option value="one-time">One-Time</option>
+              <option value="custom">Custom / SLA</option>
+            </select>
+          </div>
+        </div>
+        <div class="saas-row-2">
+          <div class="saas-field">
+            <label for="edit-sub-status">Subscription Status</label>
+            <select id="edit-sub-status">
+              <option value="active">Active</option>
+              <option value="paused">Paused (Services Held)</option>
+              <option value="cancelled">Cancelled</option>
+            </select>
+          </div>
+          <div class="saas-field">
+            <label for="edit-sub-bill-status">Billing Status</label>
+            <select id="edit-sub-bill-status">
+              <option value="paid">Paid / Current</option>
+              <option value="pending-payment">Pending Payment</option>
+              <option value="past_due">Past Due</option>
+              <option value="quote-sent">Enterprise Quote Sent</option>
+            </select>
+          </div>
+        </div>
+        <div class="saas-row-2">
+          <div class="saas-field">
+            <label for="edit-sub-rate">Custom Monthly Rate (USD, optional)</label>
+            <input type="number" id="edit-sub-rate" min="0" step="1" placeholder="Auto from tier">
+          </div>
+          <div class="saas-field">
+            <label for="edit-sub-branches">Texas Branch Locations</label>
+            <input type="number" id="edit-sub-branches" min="1" max="100" value="1">
+          </div>
+        </div>
+        <div class="saas-field">
+          <label>Custom Feature Grants (Unlock Bonus Deliverables Above Tier)</label>
+          <div class="saas-checks" id="edit-custom-grants"></div>
+        </div>
+        <div class="saas-field">
+          <label for="edit-sub-notes">Admin Notes</label>
+          <textarea id="edit-sub-notes" rows="2" placeholder="Account SLA notes, special corridors, billing preferences..."></textarea>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;padding-top:0.35rem;border-top:1px solid var(--saas-border)">
+          <div class="u-row-gap">
+            <button type="button" class="saas-mini-btn" id="edit-regen-token-btn">Regenerate Portal Token</button>
+            <button type="button" class="saas-mini-btn saas-mini-btn--lock" id="edit-archive-btn">Archive Client</button>
+          </div>
+          <button type="submit" class="saas-btn" id="edit-save-btn">Save Admin Changes &rarr;</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="modules/cli-hub.js?v=20261217v21"></script>
+  <script src="modules/maps-intel.js?v=20261217v21"></script>
+  <script src="modules/doc-intel.js?v=20261217v21"></script>
+  <script src="modules/audit-logs.js?v=20261217v21"></script>
+  <script src="app.js?v=20261217v21"></script>
+</body>
+</html>

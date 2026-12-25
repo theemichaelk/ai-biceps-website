@@ -1,0 +1,33 @@
+{
+  "antigravityCli": {
+    "primaryHeadlessCommand": "agy -p \"<prompt>\" --output-format json --disable-slash-commands --effort low",
+    "tsbrCliEntrypoint": "node cli/tsbr.mjs <command> --json",
+    "windowsWrapper": ".\\scripts\\tsbr.ps1 <command> --json",
+    "localBridge": ".\\scripts\\tsbr-agy-bridge.ps1",
+    "skillPath": ".agents/skills/tsbr-antigravity-cli-engine/SKILL.md",
+    "edgeCommandRunner": "https://tsbr-enterprises.pages.dev/api/saas/cli-exec"
+  },
+  "claudeCodeOrCursorOrWindsurfCli": {
+    "shellCommand": "node E:/OneDrive/Documents/Factory AI.02.20.26/TSBRENTERPRISES LOCAL-website/cli/tsbr.mjs <command> --json",
+    "inspectCommands": "node cli/tsbr.mjs commands --json",
+    "sampleAudit": "node cli/tsbr.mjs audit --biz \"Lone Star Industrial HVAC\" --metro Houston --json",
+    "env": {
+      "TSBR_API_BASE": "https://tsbr-enterprises.pages.dev",
+      "TSBR_SAAS_ACCESS_CODE": "${TSBR_SAAS_ACCESS_CODE}"
+    }
+  },
+  "openAiCustomGptOrResponsesApi": {
+    "openapiUrl": "https://tsbr-enterprises.pages.dev/api/openapi.json",
+    "aiPluginUrl": "https://tsbr-enterprises.pages.dev/.well-known/ai-plugin.json",
+    "cliExecEndpoint": "https://tsbr-enterprises.pages.dev/api/saas/cli-exec",
+    "authentication": {
+      "type": "api_key",
+      "header": "X-TSBR-Access-Code"
+    }
+  },
+  "automationWebhooks": {
+    "inboundTriggerEndpoint": "https://tsbr-enterprises.pages.dev/api/saas/webhooks",
+    "n8nBlueprint": "integrations/n8n-tsbr-workflow.json",
+    "signatureHeader": "X-TSBR-Signature (HMAC-SHA256)"
+  }
+}

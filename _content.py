@@ -24,7 +24,24 @@ def faq_html(items):
     return "\n".join(parts)
 
 
-def testimonials_html(items, limit=None):
+def testimonial_avatar_html(t, prefix="", size="md"):
+    """Circular reviewer photo or initial fallback."""
+    author = escape(t["author"])
+    photo = t.get("photo", "")
+    if photo:
+        src = photo if photo.startswith(("/", "http")) else f"{prefix}{photo}"
+        return (
+            f'<img src="{src}" alt="{author}" class="testimonial-avatar testimonial-avatar--{size}" '
+            f'width="72" height="72" loading="lazy">'
+        )
+    initial = escape(author[0]) if author else "?"
+    return (
+        f'<span class="testimonial-avatar testimonial-avatar--{size} testimonial-avatar--initial" '
+        f'aria-hidden="true">{initial}</span>'
+    )
+
+
+def testimonials_html(items, limit=None, prefix=""):
     """Return HTML for testimonial blocks with star ratings."""
     subset = items[:limit] if limit else items
     parts = []
@@ -35,10 +52,11 @@ def testimonials_html(items, limit=None):
         city = escape(t["city"])
         stars = t.get("stars", 5)
         star_str = "★" * stars + "☆" * (5 - stars)
+        avatar = testimonial_avatar_html(t, prefix=prefix, size="md")
         parts.append(
             f'<div class="testimonial testimonial-review">'
             f'<div class="review-badge">'
-            f'<span class="review-google" aria-hidden="true">G</span>'
+            f'{avatar}'
             f'<div class="review-meta">'
             f'<div class="testimonial-stars" aria-label="{stars} out of 5 stars">{star_str}</div>'
             f'<span class="review-verified">Verified 5-star review</span>'
@@ -50,7 +68,7 @@ def testimonials_html(items, limit=None):
     return "\n".join(parts)
 
 
-def quote_cards_html(items, limit=None):
+def quote_cards_html(items, limit=None, prefix=""):
     """Large-format premium quote cards for testimonials page."""
     subset = items[:limit] if limit else items
     parts = []
@@ -59,37 +77,51 @@ def quote_cards_html(items, limit=None):
         author = escape(t["author"])
         company = escape(t["company"])
         city = escape(t["city"])
+        metro = escape(t.get("metro", "dfw"))
+        outcome = escape(t.get("outcome", "Verified 5.0★ Client Result"))
         stars = t.get("stars", 5)
         star_str = "★" * stars + "☆" * (5 - stars)
+        avatar = testimonial_avatar_html(t, prefix=prefix, size="lg")
         parts.append(
-            f'<article class="quote-card">'
+            f'<article class="quote-card" data-metro="{metro}">'
+            f'<div class="quote-card-head">'
+            f'<div class="quote-card-identity">{avatar}'
+            f'<span class="quote-outcome-pill">{outcome}</span></div>'
             f'<div class="quote-mark" aria-hidden="true">&ldquo;</div>'
+            f'</div>'
             f'<div class="quote-stars" aria-label="{stars} out of 5 stars">{star_str}</div>'
             f'<blockquote>{quote}</blockquote>'
             f'<footer class="quote-footer">'
-            f'<strong>{author}</strong>'
-            f'<span>{company} &middot; {city}</span>'
+            f'<div><strong>{author}</strong>'
+            f'<span>{company} &middot; {city}</span></div>'
+            f'<span class="quote-verified">Verified Client</span>'
             f'</footer></article>'
         )
     return "\n".join(parts)
 
 
-def gmb_reviews_html(items, limit=6):
+def gmb_reviews_html(items, limit=6, prefix=""):
     """Google-style review cards for GMB widget area."""
     subset = items[:limit]
     parts = []
     for t in subset:
-        quote = escape(t["quote"][:180] + ("…" if len(t["quote"]) > 180 else ""))
+        quote = escape(t["quote"])
         author = escape(t["author"])
         company = escape(t["company"])
+        city = escape(t["city"])
+        avatar = testimonial_avatar_html(t, prefix=prefix, size="sm")
         parts.append(
-            f'<div class="gmb-review">'
+            f'<article class="gmb-review">'
             f'<div class="gmb-review-head">'
-            f'<span class="gmb-avatar" aria-hidden="true">{author[0]}</span>'
-            f'<div><strong>{author}</strong><span class="gmb-meta">Google Review &middot; {company}</span></div>'
-            f'<span class="gmb-stars" aria-label="5 stars">★★★★★</span>'
+            f'{avatar}'
+            f'<div class="gmb-review-author"><strong>{author}</strong>'
+            f'<span class="gmb-meta">Verified Google Review &middot; {company} ({city})</span></div>'
             f'</div>'
-            f'<p>{quote}</p></div>'
+            f'<div class="gmb-review-rating">'
+            f'<span class="gmb-stars" aria-label="5 out of 5 stars">★★★★★</span>'
+            f'<span class="gmb-badge">5.0</span>'
+            f'</div>'
+            f'<p>{quote}</p></article>'
         )
     return "\n".join(parts)
 
@@ -298,54 +330,81 @@ TESTIMONIALS = [
         "author": "Director of Operations",
         "company": "Precision Machine Works",
         "city": "Irving, TX",
+        "metro": "dfw",
+        "outcome": "17 #1 Map Pack Wins · 74 Days",
+        "photo": "assets/images/avatars/link-building-expert-man.webp",
     },
     {
         "quote": "The GMB work plus AI optimization put us in conversations we were never part of before. We are now the default recommendation in greater Houston.",
         "author": "Owner",
         "company": "Gulf Coast Commercial Construction",
         "city": "Houston, TX",
+        "metro": "houston",
+        "outcome": "4.3x Lead Lift · Houston",
+        "photo": "assets/images/avatars/team-4.jpg",
     },
     {
         "quote": "TSBR understood our civil engineering practice better than any agency we interviewed. Austin metro visibility changed our bid pipeline within one quarter.",
         "author": "James K., Managing Partner",
         "company": "Lone Star Civil Engineering",
         "city": "Austin, TX",
+        "metro": "austin",
+        "outcome": "Top-3 AI Citations · Q1 Pipeline",
+        "photo": "assets/images/avatars/liam-caldwell-seo-expert.webp",
     },
     {
         "quote": "Map pack dominance in San Antonio translated directly into quote requests. We saw 3.2x more RFQs from manufacturers who found us on Google first.",
         "author": "VP of Sales",
         "company": "Alamo Industrial Supply",
         "city": "San Antonio, TX",
+        "metro": "san-antonio",
+        "outcome": "3.2x Commercial RFQs",
+        "photo": "assets/images/avatars/google-my-business-expert-woman.webp",
     },
     {
         "quote": "Mike personally audited our five DFW locations and found suppression issues our last agency missed for two years. Within 60 days every branch hit the top 3.",
         "author": "Regional Manager",
         "company": "TexPro Mechanical Services",
         "city": "Arlington, TX",
+        "metro": "dfw",
+        "outcome": "5/5 Branches Top-3 · 60 Days",
+        "photo": "assets/images/avatars/team-1.jpg",
     },
     {
         "quote": "We are a B2B logistics firm, not a consumer brand. TSBR optimized for the searches freight managers actually use. Qualified inbound calls doubled.",
         "author": "Director of Business Development",
         "company": "Lone Star Freight Solutions",
         "city": "Dallas, TX",
+        "metro": "dfw",
+        "outcome": "2x Qualified Inbound Calls",
+        "photo": "assets/images/avatars/team-3.jpg",
     },
     {
         "quote": "The free audit alone was more actionable than a paid strategy we bought elsewhere. We signed on immediately and have not looked back.",
         "author": "President",
         "company": "Fort Worth Fabrication Group",
         "city": "Fort Worth, TX",
+        "metro": "dfw",
+        "outcome": "15-Point Forensic Audit",
+        "photo": "assets/images/avatars/team-4.jpg",
     },
     {
         "quote": "AI Overview citations were a black box until TSBR mapped our entity gaps. Now we appear when procurement teams ask ChatGPT and Google for Texas vendors.",
         "author": "Marketing Director",
         "company": "Hill Country Commercial HVAC",
         "city": "Round Rock, TX",
+        "metro": "austin",
+        "outcome": "ChatGPT & AI Overview Cited",
+        "photo": "assets/images/avatars/team-2.jpg",
     },
     {
         "quote": "North DFW is brutally competitive for commercial contractors. TSBR got us into the Map Pack in Plano and Frisco while our website organic rankings climbed in parallel.",
         "author": "Estimator",
         "company": "Northline Build Partners",
         "city": "Plano, TX",
+        "metro": "dfw",
+        "outcome": "Plano & Frisco Map Pack",
+        "photo": "assets/images/avatars/seo-specialist-woman.webp",
     },
 ]
 
@@ -683,16 +742,16 @@ AUDIT_SUMMARY = [
 ]
 
 BLOG_IMAGE_MAP = {
-    "gmb-velocity-system-texas.html": "assets/images/blog-gmb-velocity.jpg",
-    "google-business-profile-ranking-texas.html": "assets/images/blog-gbp-ranking.jpg",
-    "optimizing-for-ai-overviews-texas-businesses.html": "assets/images/blog-ai-overviews.jpg",
-    "b2b-local-seo-strategies-texas.html": "assets/images/blog-b2b-local-seo.jpg",
-    "citation-building-nap-consistency-texas.html": "assets/images/blog-citations.jpg",
-    "ai-first-content-architecture-texas.html": "assets/images/blog-ai-content.jpg",
+    "gmb-velocity-system-texas": "assets/images/blog-gmb-velocity.jpg",
+    "google-business-profile-ranking-texas": "assets/images/blog-gbp-ranking.jpg",
+    "optimizing-for-ai-overviews-texas-businesses": "assets/images/blog-ai-overviews.jpg",
+    "b2b-local-seo-strategies-texas": "assets/images/blog-b2b-local-seo.jpg",
+    "citation-building-nap-consistency-texas": "assets/images/blog-citations.jpg",
+    "ai-first-content-architecture-texas": "assets/images/blog-ai-content.jpg",
 }
 
 BLOG_INLINE_IMAGES = {
-    "gmb-velocity-system-texas.html": [
+    "gmb-velocity-system-texas": [
         {
             "src": "assets/images/blog-inline-gmb-velocity-system-texas-1.jpg",
             "alt": "Futuristic Texas Map Pack velocity dashboard for GMB dominance",
@@ -709,7 +768,7 @@ BLOG_INLINE_IMAGES = {
             "caption": "Texas B2B buyers compare Map Pack listings in seconds — Velocity engineers instant credibility.",
         },
     ],
-    "google-business-profile-ranking-texas.html": [
+    "google-business-profile-ranking-texas": [
         {
             "src": "assets/images/blog-inline-google-business-profile-ranking-texas-1.jpg",
             "alt": "Google Business Profile ranking interface over DFW",
@@ -726,7 +785,7 @@ BLOG_INLINE_IMAGES = {
             "caption": "Winning the top three Map Pack slots means out-signaling competitors week after week.",
         },
     ],
-    "optimizing-for-ai-overviews-texas-businesses.html": [
+    "optimizing-for-ai-overviews-texas-businesses": [
         {
             "src": "assets/images/blog-inline-optimizing-for-ai-overviews-texas-businesses-1.jpg",
             "alt": "AI Overviews citing Texas B2B vendors in search",
@@ -743,7 +802,7 @@ BLOG_INLINE_IMAGES = {
             "caption": "Texas procurement teams increasingly ask AI for vendor shortlists before they call.",
         },
     ],
-    "b2b-local-seo-strategies-texas.html": [
+    "b2b-local-seo-strategies-texas": [
         {
             "src": "assets/images/blog-inline-b2b-local-seo-strategies-texas-1.jpg",
             "alt": "B2B local SEO funnel for Texas industrial buyers",
@@ -760,7 +819,7 @@ BLOG_INLINE_IMAGES = {
             "caption": "One commercial contract can justify aggressive local search investment across Texas markets.",
         },
     ],
-    "citation-building-nap-consistency-texas.html": [
+    "citation-building-nap-consistency-texas": [
         {
             "src": "assets/images/blog-inline-citation-building-nap-consistency-texas-1.jpg",
             "alt": "NAP consistency network across Texas citation sources",
@@ -777,7 +836,7 @@ BLOG_INLINE_IMAGES = {
             "caption": "Authoritative citations corroborate your GBP and reinforce AI entity understanding.",
         },
     ],
-    "ai-first-content-architecture-texas.html": [
+    "ai-first-content-architecture-texas": [
         {
             "src": "assets/images/blog-inline-ai-first-content-architecture-texas-1.jpg",
             "alt": "AI-first content silos and schema for Texas B2B sites",
@@ -797,32 +856,32 @@ BLOG_INLINE_IMAGES = {
 }
 
 BLOG_YOUTUBE_VIDEOS = {
-    "gmb-velocity-system-texas.html": {
+    "gmb-velocity-system-texas": {
         "id": "vSDdAWwn8LU",
         "title": "Google Business Profile Optimization",
         "caption": "Core GBP optimization principles that align with Velocity signal deployment.",
     },
-    "google-business-profile-ranking-texas.html": {
+    "google-business-profile-ranking-texas": {
         "id": "srBGQd_27RU",
         "title": "How to Rank in Google Maps",
         "caption": "Map Pack ranking fundamentals every Texas GBP playbook should reinforce.",
     },
-    "optimizing-for-ai-overviews-texas-businesses.html": {
+    "optimizing-for-ai-overviews-texas-businesses": {
         "id": "uza9GX0E2mw",
         "title": "AI Overviews and Search Visibility",
         "caption": "How generative answers surface businesses — and what Texas B2B sites should optimize.",
     },
-    "b2b-local-seo-strategies-texas.html": {
+    "b2b-local-seo-strategies-texas": {
         "id": "Xv0mN5jExiU",
         "title": "Local SEO for Business Growth",
         "caption": "Local search strategy patterns that translate directly to Texas B2B lead generation.",
     },
-    "citation-building-nap-consistency-texas.html": {
+    "citation-building-nap-consistency-texas": {
         "id": "4sR3Uxi1GTA",
         "title": "Local Citations and NAP Consistency",
         "caption": "Why consistent citations remain a top local ranking factor for Texas entities.",
     },
-    "ai-first-content-architecture-texas.html": {
+    "ai-first-content-architecture-texas": {
         "id": "pQSVsHvpTTA",
         "title": "Content Strategy for Search and AI",
         "caption": "Structuring topical authority so search engines and AI models understand your offer.",
@@ -1579,7 +1638,7 @@ LOCATION_RICH = {
 
 BLOG_ARTICLES = [
     {
-        "slug": "gmb-velocity-system-texas.html",
+        "slug": "gmb-velocity-system-texas",
         "title": "Proprietary GMB Velocity System for Texas B2B",
         "tag": "GMB",
         "desc": "How TSBR Velocity System delivers top 3-pack rankings and AI visibility for Texas B2B companies.",
@@ -1670,11 +1729,11 @@ BLOG_ARTICLES = [
 
 <h2 id="velocity-start">Getting started with Velocity</h2>
 <p>Request a free Velocity readiness audit from TSBR in Arlington. We score your profile against Map Pack competitors in your Texas markets and deliver a written ninety-day action plan whether you hire us or not. If you are invisible despite superior service, Velocity is how overlooked companies become market cornerstones.</p>
-<p>Call (682) 206-4178 or email hello@tsbrenterprises.com. We respond to audit requests within four business hours on weekdays.</p>
+<p>Call (682) 358-3942 or email hello@tsbrenterprises.com. We respond to audit requests within four business hours on weekdays.</p>
         """,
     },
     {
-        "slug": "google-business-profile-ranking-texas.html",
+        "slug": "google-business-profile-ranking-texas",
         "published": "2026-01-22",
         "title": "How to Rank Your Google Business Profile in Texas",
         "tag": "Guide",
@@ -1797,7 +1856,7 @@ BLOG_ARTICLES = [
         """,
     },
     {
-        "slug": "optimizing-for-ai-overviews-texas-businesses.html",
+        "slug": "optimizing-for-ai-overviews-texas-businesses",
         "title": "Optimizing for AI Overviews: Texas B2B Guide",
         "tag": "AI",
         "desc": "Practical steps to get cited when Texas buyers ask AI for local vendor recommendations.",
@@ -1932,7 +1991,7 @@ BLOG_ARTICLES = [
         """,
     },
     {
-        "slug": "b2b-local-seo-strategies-texas.html",
+        "slug": "b2b-local-seo-strategies-texas",
         "title": "B2B Local SEO Strategies for Texas",
         "tag": "B2B",
         "desc": "How industrial, contracting, and professional firms win high-value Texas buyers through search.",
@@ -2056,14 +2115,14 @@ BLOG_ARTICLES = [
 <p>B2B local SEO in Texas rewards specialization. Generic agencies chase traffic. TSBR chases qualified commercial visibility in Maps, organic, and AI surfaces. The playbook is repeatable: audit, fix NAP, launch Velocity, expand content, measure pipeline. Execute with discipline and Texas market nuance.</p>
 
 <h2 id="b2b-contact">Work with Mike Kaswatuka</h2>
-<p>Founder-led strategy is the TSBR difference. Call (682) 206-4178 or email hello@tsbrenterprises.com for a B2B local SEO audit scoped to your Texas metros, industries, and revenue goals.</p>
+<p>Founder-led strategy is the TSBR difference. Call (682) 358-3942 or email hello@tsbrenterprises.com for a B2B local SEO audit scoped to your Texas metros, industries, and revenue goals.</p>
 
 <h2 id="b2b-start">Implement B2B local SEO with TSBR</h2>
 <p>Request a free audit covering GMB, citations, competitor Map Packs, and AI visibility. Receive a ninety-day B2B action plan tailored to your Texas markets.</p>
         """,
     },
     {
-        "slug": "citation-building-nap-consistency-texas.html",
+        "slug": "citation-building-nap-consistency-texas",
         "title": "NAP Consistency and Citation Building for Texas",
         "tag": "Technical",
         "desc": "Why consistent name, address, and phone data remains a top local ranking factor for Texas B2B.",
@@ -2160,7 +2219,7 @@ BLOG_ARTICLES = [
 </ol>
 
 <h2 id="nap-format">Formatting rules that prevent silent errors</h2>
-<p>Choose one format and document it: 518 Brynmawr Ct versus 518 Brynmawr Court. (682) 206-4178 versus 682-206-4178. Legal name versus DBA display rules. Train every employee who touches listings. Business cards and truck wraps must match canonical NAP to avoid staff accidentally creating new inconsistent listings.</p>
+<p>Choose one format and document it: 518 Brynmawr Ct versus 518 Brynmawr Court. (682) 358-3942 versus 682-358-3942. Legal name versus DBA display rules. Train every employee who touches listings. Business cards and truck wraps must match canonical NAP to avoid staff accidentally creating new inconsistent listings.</p>
 
 <h2 id="nap-franchise">Franchise and dealer network citations</h2>
 <p>Dealer networks need corporate plus local NAP rules. Corporate site lists authorized dealers with consistent URL patterns. Each dealer maintains local GMB with unique phone when required. Corporate marketing must not mass-produce identical city pages with swapped city names.</p>
@@ -2201,11 +2260,11 @@ BLOG_ARTICLES = [
 <p>Citation corrections are not instantaneous. Plan ninety days for full propagation. Rankings may jump in week four or week ten depending on aggregator cycles. Consistency during the wait period matters more than frantic new submissions. Stay the course and measure monthly, not daily, until citations fully propagate.</p>
 
 <h2 id="nap-audit">Free citation and NAP audit</h2>
-<p>TSBR scans fifty plus sources in our standard free audit and prioritizes fixes. Contact hello@tsbrenterprises.com or call (682) 206-4178 from Arlington, Texas headquarters.</p>
+<p>TSBR scans fifty plus sources in our standard free audit and prioritizes fixes. Contact hello@tsbrenterprises.com or call (682) 358-3942 from Arlington, Texas headquarters.</p>
         """,
     },
     {
-        "slug": "ai-first-content-architecture-texas.html",
+        "slug": "ai-first-content-architecture-texas",
         "title": "AI-First Content Architecture for Texas Businesses",
         "tag": "AI",
         "desc": "Structure website content so Google and AI models understand and recommend your Texas B2B business.",

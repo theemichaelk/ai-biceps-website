@@ -1,0 +1,172 @@
+﻿<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Client Billing &amp; Live Checkout | TSBR Enterprises</title>
+  <meta name="description" content="TSBR Enterprises hosted client invoice, subscription entitlements summary, and live payment checkout portal.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#040406">
+  <link rel="shortcut icon" href="../favicon.ico?v=20261209v31">
+  <link rel="icon" href="../favicon.ico?v=20261209v31" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32x32.png?v=20261209v31">
+  <link rel="icon" type="image/png" sizes="16x16" href="../assets/icons/favicon-16x16.png?v=20261209v31">
+  <link rel="icon" type="image/png" sizes="96x96" href="../assets/icons/favicon-96x96.png?v=20261209v31">
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/android-icon-192x192.png?v=20261209v31">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-icon-180x180.png?v=20261209v31">
+  <link rel="manifest" href="../site.webmanifest?v=20261209v31">
+  <meta name="msapplication-TileColor" content="#040406">
+  <meta name="msapplication-TileImage" content="../assets/icons/ms-icon-144x144.png">
+  <meta name="msapplication-config" content="../browserconfig.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&family=Urbanist:wght@700;800&display=swap">
+  <link rel="stylesheet" href="app.css?v=20261212v12">
+</head>
+<body>
+  <a href="#main-content" class="saas-skip-link">Skip to main content</a>
+  <header class="saas-topbar">
+    <div class="saas-topbar-inner">
+      <a href="index.html" class="saas-brand">
+        <span class="saas-brand-logo-wrap"><img src="../assets/icons/logo.png" alt="TSBR Enterprises" class="saas-brand-logo" width="132" height="24"></span>
+        <span>Client Billing</span>
+      </a>
+      <nav class="saas-nav" aria-label="SaaS Navigation">
+        <a href="admin.html">Admin Login</a>
+        <a href="index.html">Dashboard</a>
+        <a href="audit.html">15-Point Audit</a>
+        <a href="planner.html">90-Day Planner</a>
+        <a href="teams.html">Agent Squads</a>
+        <a href="debugger.html">Drop Debugger</a>
+        <a href="billing.html" class="is-active">Billing</a>
+      </nav>
+      <div class="saas-topbar-actions">
+        <a href="admin.html" class="saas-mini-btn saas-mini-btn--red">Portal Login</a>
+        <a href="../index.html" class="saas-back-link">&larr; Main Site</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="saas-wrap" id="main-content" tabindex="-1">
+    <section class="saas-hero">
+      <div>
+        <span class="saas-eyebrow">TSBR Enterprises &middot; Live Client Billing &amp; Checkout</span>
+        <h1 id="bill-page-title">Subscription Invoice &amp; Payment Checkout</h1>
+        <p id="bill-page-sub">Review your itemized Texas B2B local SEO &amp; TSBR Growth OS subscription invoice, settle payment securely, and unlock all entitled agency services immediately.</p>
+      </div>
+      <div class="saas-hero-meta">
+        <div class="saas-login-logo-plaque" style="margin-bottom:0.25rem;width:fit-content">
+          <img src="../assets/icons/logo.png" alt="The Stone Builders Rejected" width="160" height="28" style="height:26px">
+        </div>
+        <span>Issuer</span>
+        <strong>The Stone Builders Rejected (TSBR)</strong>
+        <span>518 Brynmawr Ct, Arlington, TX 76014</span>
+        <span>Billing Support: <code>(682) 358-3942</code></span>
+      </div>
+    </section>
+
+    <div id="bill-error" class="saas-alert" role="alert" style="display:none;margin-bottom:1.25rem"></div>
+
+    <div class="saas-grid-2" id="bill-shell" style="align-items:start">
+      <!-- LEFT: OFFICIAL ITEMIZED INVOICE -->
+      <article class="saas-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap;margin-bottom:0.85rem">
+          <div>
+            <span class="saas-tag" id="bill-inv-id">INV-TSBR-LOADING</span>
+            <h2 style="margin:0.4rem 0 0" id="bill-biz-name">Loading Client Invoice...</h2>
+          </div>
+          <span class="saas-tag saas-tag--warn" id="bill-status-pill">OPEN</span>
+        </div>
+
+        <div class="saas-grid-2" style="gap:0.75rem;margin-bottom:1rem;font-size:0.82rem;color:var(--saas-muted)">
+          <div style="padding:0.75rem;border-radius:10px;background:var(--saas-bg-2);border:1px solid var(--saas-border)">
+            <strong style="display:block;color:#ffffff;margin-bottom:0.2rem">Billed To</strong>
+            <div id="bill-to-contact">&mdash;</div>
+            <div id="bill-to-email">&mdash;</div>
+            <div id="bill-to-metro">&mdash;</div>
+          </div>
+          <div style="padding:0.75rem;border-radius:10px;background:var(--saas-bg-2);border:1px solid var(--saas-border)">
+            <strong style="display:block;color:#ffffff;margin-bottom:0.2rem">Subscription &amp; Dates</strong>
+            <div>Plan: <strong id="bill-plan-name" style="color:#ffffff">&mdash;</strong></div>
+            <div>Billing: <span id="bill-interval">&mdash;</span></div>
+            <div>Due Date: <span id="bill-due-date">&mdash;</span></div>
+          </div>
+        </div>
+
+        <div class="saas-table-wrap" style="margin-bottom:1rem">
+          <table class="saas-table" style="min-width:440px">
+            <thead>
+              <tr>
+                <th>Description</th>
+                <th>Qty</th>
+                <th style="text-align:right">Amount (USD)</th>
+              </tr>
+            </thead>
+            <tbody id="bill-items-body"></tbody>
+          </table>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:0.9rem 1rem;border-radius:12px;background:rgba(225,29,46,0.1);border:1px solid var(--saas-red-border);margin-bottom:1rem">
+          <span style="font-size:0.82rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#fecdd3">Total Amount Due</span>
+          <strong id="bill-total-due" style="font-family:'Manrope',sans-serif;font-size:1.75rem;color:#ffffff">$0</strong>
+        </div>
+
+        <p class="muted" id="bill-notes" style="font-size:0.82rem;margin:0 0 1rem"></p>
+
+        <div style="display:flex;gap:0.6rem;flex-wrap:wrap">
+          <button type="button" class="saas-mini-btn" id="bill-print-btn">Print / Save PDF Receipt</button>
+          <a href="admin.html" class="saas-mini-btn">Open Client / Admin Login &rarr;</a>
+          <a href="index.html" class="saas-mini-btn">Open TSBR Growth OS &rarr;</a>
+        </div>
+      </article>
+
+      <!-- RIGHT: LIVE PAYMENT CHECKOUT & INCLUDED SAAS CAPABILITIES -->
+      <div style="display:grid;gap:1.15rem">
+        <article class="saas-card" id="bill-pay-card">
+          <span class="saas-tag saas-tag--ok" id="bill-gateway-pill">TSBR LIVE BILLING CHECKOUT</span>
+          <h2 style="margin:0.45rem 0 0.25rem" id="bill-pay-heading">Settle Invoice &amp; Activate Subscription</h2>
+          <p class="muted" id="bill-pay-desc">Completing payment immediately marks this invoice <code>PAID</code>, synchronizes your live subscription in TSBR Growth OS, and unlocks all entitled services.</p>
+
+          <div id="bill-stripe-wrap" style="display:none;margin-bottom:1rem">
+            <button type="button" class="saas-btn" id="bill-stripe-btn" style="width:100%">Pay Securely with Stripe Checkout &rarr;</button>
+          </div>
+
+          <form id="bill-pay-form" class="saas-form">
+            <div class="saas-field">
+              <label for="pay-name">Authorized Signer Name *</label>
+              <input type="text" id="pay-name" required placeholder="e.g., Marcus Alvarez">
+            </div>
+            <div class="saas-field">
+              <label for="pay-email">Billing Receipt Email *</label>
+              <input type="email" id="pay-email" required placeholder="billing@texascompany.com">
+            </div>
+            <div class="saas-field">
+              <label for="pay-method">Payment Method *</label>
+              <select id="pay-method">
+                <option value="ACH Bank Transfer Authorization">ACH Bank Transfer Authorization</option>
+                <option value="Corporate Card Authorization">Corporate Card Authorization</option>
+                <option value="Commercial Wire / Net-7 PO">Commercial Wire / Net-7 PO</option>
+              </select>
+            </div>
+            <div class="saas-field">
+              <label for="pay-ref">PO Number / Billing Reference (Optional)</label>
+              <input type="text" id="pay-ref" placeholder="e.g., PO-2026-4418">
+            </div>
+            <button type="submit" class="saas-btn" id="bill-pay-submit" style="width:100%">Authorize &amp; Pay Invoice Now &rarr;</button>
+          </form>
+
+          <div id="bill-receipt-box" class="saas-output" aria-live="polite"></div>
+        </article>
+
+        <article class="saas-card">
+          <span class="saas-tag">INCLUDED IN THIS SUBSCRIPTION</span>
+          <h3 style="margin:0.45rem 0 0.4rem">Unlocked TSBR Growth OS Capabilities</h3>
+          <ul class="saas-plan-list" id="bill-entitlements-list"></ul>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <script src="app.js?v=20261209v8"></script>
+</body>
+</html>

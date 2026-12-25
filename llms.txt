@@ -1,0 +1,34 @@
+# TSBR Enterprises — TSBR Growth OS
+
+> Enterprise Texas B2B Local SEO, Google Business Profile Map Pack Velocity, AI Overviews & GEO Engineering, Client Subscriptions, Live Billing, and Multi-Agent SaaS Operating System.
+
+## Machine-Readable AI, CLI & Automation Endpoints
+- [Unified CLI Command Runner](https://tsbr-enterprises.pages.dev/api/saas/cli-exec): 19 structured TSBR CLI commands and 8 live catalogs (Antigravity CLI `agy` & `tsbr.mjs` parity).
+- [OpenAPI 3.1 Specification](https://tsbr-enterprises.pages.dev/api/openapi.json): Complete REST API schema for Antigravity CLI, ChatGPT Actions, OpenAI Agents, n8n, Zapier, and Make.com.
+- [AI Plugin Manifest](https://tsbr-enterprises.pages.dev/.well-known/ai-plugin.json): Universal agent discovery manifest.
+- [Full LLM & CLI Reference](https://tsbr-enterprises.pages.dev/llms-full.txt): Detailed subscription tiers, active services, webhook events, Antigravity CLI headless engine, and TSBR CLI commands.
+
+## Public APIs
+- `GET /api/search?q=<query>&topK=5` — Semantic vector search across Texas B2B Local SEO corridors and services.
+- `POST /api/ask` — Grounded Ask US AI strategist (`{"question": "..."}`).
+- `POST /api/signup-subscription` — Live client subscription checkout & portal provisioning.
+- `GET /api/billing-checkout?inv=<INV-ID>` — Hosted invoice checkout & payment verification.
+
+## Protected Agency SaaS APIs (`X-TSBR-Access-Code` or `Authorization: Bearer`)
+- `GET/POST /api/saas/cli-exec` — Execute any of the 18 TSBR CLI commands or query the 7 live catalogs via JSON.
+- `GET /api/saas/integrations` — Live connector readiness (Antigravity CLI Engine, CLI Runner, OpenAPI, Multi-LLM Router, Webhooks, Vector Brain, Stripe).
+- `GET/POST /api/saas/webhooks` — Outbound HMAC-SHA256 webhooks (`X-TSBR-Signature`) and inbound automation workflow triggers.
+- `GET/POST /api/saas/subscriptions` & `/api/saas/billing` — Full subscription and client invoicing governance.
+- `GET/POST /api/saas/ai-providers` — Live Antigravity CLI Bridge, Gemini Arsenal, OpenRouter & fal.ai Provider Vault + optional BYOK headers.
+- `POST /api/saas/studio` — Multimodal AI Creative Studio (Notebook Infographic Maker, Notebook Audio Overview TTS WAV, Nano Banana / fal.ai Image, Google Flow Video, Gemini 4 Deep Brief).
+- `GET/POST /api/saas/social-connect` — 16-Platform Social Connect Hub (Facebook Business Page, Facebook Pages, Instagram, Twitter/X, YouTube, Pinterest, Snapchat, TikTok, Tumblr, Twitch, Flickr, Medium, LinkedIn, LinkedIn Company Page, Reddit, Quora).
+- `GET/POST /api/saas/maps-intel` — TSBR Map Pack Harvester (7×7 Texas Geo-Grid Planner, CSV/JSON Ingest, B2B Prospect Scoring, Competitor Spam Defense, and live worker bridge).
+- `GET/POST /api/saas/doc-intel` — TSBR Document Intelligence & OCR Engine (PDF/image-to-Markdown parsing, screenshot/signage OCR, Texas B2B NAP & GBP reinstatement extraction, and Vector Brain sync).
+- `POST /api/saas/audit-run`, `/api/saas/plan-generate`, `/api/saas/debug-trace`, `/api/saas/team-run`, `/api/saas/service-execute` — Live SEO fulfillment & multi-agent engines.
+
+## Core Website Pages
+- [Home](https://tsbr-enterprises.pages.dev/)
+- [Services Overview](https://tsbr-enterprises.pages.dev/services.html)
+- [Texas Locations](https://tsbr-enterprises.pages.dev/locations.html)
+- [Admin & Client Portal](https://tsbr-enterprises.pages.dev/app/admin)
+- [TSBR Growth OS App](https://tsbr-enterprises.pages.dev/app/)

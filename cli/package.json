@@ -1,0 +1,20 @@
+{
+  "name": "@tsbr/growth-os-cli",
+  "version": "2.1.0",
+  "description": "Official TSBR Growth OS CLI & Antigravity CLI (agy) Headless Bridge for LLMs, Agents, and Automation Workflows.",
+  "type": "module",
+  "private": true,
+  "bin": {
+    "tsbr": "./tsbr.mjs",
+    "tsbr-agy-bridge": "./tsbr-agy-bridge.mjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "health": "node ./tsbr.mjs health",
+    "commands": "node ./tsbr.mjs commands",
+    "agy": "node ./tsbr.mjs agy status",
+    "bridge": "node ./tsbr-agy-bridge.mjs"
+  }
+}

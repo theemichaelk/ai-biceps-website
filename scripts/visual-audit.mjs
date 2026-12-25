@@ -38,7 +38,8 @@ const passes = [];
 
 async function checkPage(page, { path, name }) {
   const url = `${base}${path}`;
-  const res = await page.goto(url, { waitUntil: 'networkidle', timeout: 30000 });
+  const res = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 30000 });
+  await page.waitForTimeout(350);
   const status = res?.status() ?? 0;
 
   if (status >= 400) {

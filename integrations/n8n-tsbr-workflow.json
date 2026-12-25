@@ -1,0 +1,86 @@
+{
+  "name": "TSBR Growth OS — Texas B2B Lead to Audit, Subscription & Invoice Automation",
+  "nodes": [
+    {
+      "id": "tsbr-webhook-in",
+      "name": "CRM / Form Lead Trigger",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [220, 300],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "tsbr-b2b-lead-intake",
+        "responseMode": "lastNode"
+      }
+    },
+    {
+      "id": "tsbr-run-audit",
+      "name": "TSBR 15-Point Texas SEO Audit",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 300],
+      "parameters": {
+        "method": "POST",
+        "url": "https://tsbr-enterprises.pages.dev/api/saas/webhooks",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Content-Type", "value": "application/json" },
+            { "name": "X-TSBR-Access-Code", "value": "={{$env.TSBR_SAAS_ACCESS_CODE}}" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ action: 'inbound-trigger', workflow: 'run-audit', input: { businessName: $json.body.businessName, website: $json.body.website || 'https://tsbrenterprises.com', metro: $json.body.metro || 'Houston', vertical: $json.body.vertical || 'Commercial HVAC & Mechanical' } }) }}"
+      }
+    },
+    {
+      "id": "tsbr-provision-client",
+      "name": "TSBR Provision Subscription & Portal Token",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [760, 300],
+      "parameters": {
+        "method": "POST",
+        "url": "https://tsbr-enterprises.pages.dev/api/saas/webhooks",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Content-Type", "value": "application/json" },
+            { "name": "X-TSBR-Access-Code", "value": "={{$env.TSBR_SAAS_ACCESS_CODE}}" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ action: 'inbound-trigger', workflow: 'provision-client', input: { businessName: $('CRM / Form Lead Trigger').item.json.body.businessName, email: $('CRM / Form Lead Trigger').item.json.body.email, metro: $('CRM / Form Lead Trigger').item.json.body.metro || 'Houston', planId: $('CRM / Form Lead Trigger').item.json.body.planId || 'multi-metro-growth' } }) }}"
+      }
+    },
+    {
+      "id": "tsbr-create-invoice",
+      "name": "TSBR Create Hosted Invoice & Checkout Link",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1040, 300],
+      "parameters": {
+        "method": "POST",
+        "url": "https://tsbr-enterprises.pages.dev/api/saas/webhooks",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Content-Type", "value": "application/json" },
+            { "name": "X-TSBR-Access-Code", "value": "={{$env.TSBR_SAAS_ACCESS_CODE}}" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ action: 'inbound-trigger', workflow: 'create-invoice', input: { subscriptionId: $json.result.subscription.id, businessName: $json.result.subscription.businessName, email: $json.result.subscription.email, planId: $json.result.subscription.planId, metro: $json.result.subscription.metro } }) }}"
+      }
+    }
+  ],
+  "connections": {
+    "CRM / Form Lead Trigger": { "main": [[{ "node": "TSBR 15-Point Texas SEO Audit", "type": "main", "index": 0 }]] },
+    "TSBR 15-Point Texas SEO Audit": { "main": [[{ "node": "TSBR Provision Subscription & Portal Token", "type": "main", "index": 0 }]] },
+    "TSBR Provision Subscription & Portal Token": { "main": [[{ "node": "TSBR Create Hosted Invoice & Checkout Link", "type": "main", "index": 0 }]] }
+  },
+  "settings": { "executionOrder": "v1" }
+}
