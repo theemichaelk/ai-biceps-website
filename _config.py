@@ -27,7 +27,7 @@ _load_dotenv()
 FORMSPREE_ENDPOINT = os.environ.get("TSBR_FORMSPREE_ENDPOINT", "")
 
 # Google Analytics 4 measurement ID (e.g. G-XXXXXXXXXX) — leave empty to disable
-GA_MEASUREMENT_ID = os.environ.get("TSBR_GA_MEASUREMENT_ID", "")
+GA_MEASUREMENT_ID = os.environ.get("TSBR_GA_MEASUREMENT_ID", "G-CTRVEGR25M")
 
 # Google Maps embed for Arlington HQ
 GOOGLE_MAPS_EMBED = os.environ.get(
