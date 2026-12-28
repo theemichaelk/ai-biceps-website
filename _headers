@@ -77,3 +77,10 @@
 
 /blog/feed
   Content-Type: application/rss+xml; charset=utf-8
+
+# Hide only the pages.dev hosts from search engines. tsbrenterprises.com stays indexable.
+https://tsbr-enterprises.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.tsbr-enterprises.pages.dev/*
+  X-Robots-Tag: noindex
